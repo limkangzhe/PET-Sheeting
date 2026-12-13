@@ -65,7 +65,31 @@
     return dailyRecords?.size ? dailyRecords : summaryRecords;
   }
 
+  function shiftStats(record, name) {
+    const shift = record.shifts?.[name];
+    const rolls = record[name + "RollsKg"] || [];
+    const goodKg = shift ? shift.goodKg : rolls.reduce((sum, kg) => sum + numberFrom(kg), 0);
+    const goodRolls = shift?.goodRolls ?? rolls.length;
+    return { goodKg, goodRolls, count: goodRolls + (shift?.badRolls || 0),
+      reported: Boolean(shift || rolls.length), average: goodRolls ? goodKg / goodRolls : 0 };
+  }
+
+  function sumShifts(shifts) {
+    const parts = {};
+    for (const field of ["goodKg","rejectKg","badProductKg","flakesKg","purgingKg","lossKg"]) {
+      parts[field] = numberFrom(shifts.day?.[field]) + numberFrom(shifts.night?.[field]);
+    }
+    return breakdownFromParts(parts);
+  }
+
+  function validDowntime(downtime, maxMinutes = 1440) {
+    const values = Object.values(downtime || {});
+    return values.length > 0 && values.every(v => Number.isFinite(v) && v >= 0) &&
+      values.reduce((sum, v) => sum + v, 0) <= maxMinutes;
+  }
+
   return {
+    shiftStats, sumShifts, validDowntime,
     breakdownFromParts,
     reconcileRecordBreakdown,
     selectProductionRecords
