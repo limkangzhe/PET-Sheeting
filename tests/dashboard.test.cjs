@@ -41,4 +41,28 @@ test('daily blocks read late Rej Roll cells, and repeated shift labels need the 
   const r=app.parseDailyWorksheets(book,'2026-01',summary).get('2026-01-01');
   assert.equal(app.rollStats(r).nightKg,1000);
   assert.equal(r.productionBreakdown.rejectKg,80);
+  assert.equal(r.downtimeUnverified,true);
+});
+
+test('hourly fallback rejects impossible single-shift downtime',()=>{
+  const app=dashboard();
+  const record=app.createParsedRecord('2026-01-01');
+  record.shifts={day:{goodKg:900}};
+  const book=new Map([[record.date,record]]);
+  assert.throws(()=>app.mergeDowntimeRows(book,[['Date','Shift','Changeover','Production','Equipment','Maintenance'],
+    [1,'Morning',13,0,0,0]],'2026-01'),/停机/);
+});
+
+test('missing summary counts use daily counts; conflicting counts stop import',()=>{
+  const app=dashboard();
+  const daily={goodKg:900,goodRolls:3,badRolls:1,totalKg:950};
+  const blank={...daily,goodRolls:0,badRolls:0};
+  assert.equal(app.reconcileShift('test',blank,daily).goodRolls,3);
+  assert.throws(()=>app.reconcileShift('test',{...daily,goodRolls:4},daily),/卷数/);
+});
+
+test('protect existing reports from an older JSON backup, except explicit quality imports',()=>{
+  const app=dashboard();
+  assert.equal(app.mergeReports({d:5},{d:17},{}).d,17);
+  assert.equal(app.mergeReports({d:5},{d:17},{d:21}).d,21);
 });

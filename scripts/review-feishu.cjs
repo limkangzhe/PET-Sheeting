@@ -62,6 +62,9 @@ function review(base, input) {
         (!old.shifts || fields.every(f => old.shifts[key]?.[f] === next[f])) : !prior.reported;
     }) && Object.entries(parts).every(([k,v]) => v === old.productionBreakdown?.[k]) && validDowntime(old.downtime);
     if (!details[date] && same) continue;
+    if (old && !old.shifts && (!shifts.day || !shifts.night)) {
+      throw new Error(date + ": verify both shifts before replacing legacy production");
+    }
     const downtime = Object.fromEntries(categories.map(k => [k,0]));
     let last;
     for (const key of ["day","night"]) {

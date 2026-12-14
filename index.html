@@ -1118,6 +1118,26 @@
       };
     }
 
+    function reconcileShift(date, summary, daily) {
+      if (summary?.goodKg !== daily?.goodKg || summary?.totalKg !== daily?.totalKg) {
+        throw new Error(date + " 班次数据与总表不符 / Check shift totals");
+      }
+      if (!summary) return null;
+      const next = {...summary};
+      for (const key of ["goodRolls","badRolls"]) {
+        if (daily[key] && summary[key] && daily[key] !== summary[key]) {
+          throw new Error(date + " 卷数不符 / Check roll counts");
+        }
+        next[key] ||= daily[key];
+      }
+      if (next.goodKg && !next.goodRolls) throw new Error(date + " 缺少卷数 / Missing rolls");
+      return next;
+    }
+
+    function mergeReports(backup, current, explicit) {
+      return {...backup, ...current, ...explicit};
+    }
+
     async function buildPayloadFromFile(file) {
       const name = file.name || "uploaded-data";
       const lower = name.toLowerCase();
@@ -1141,12 +1161,8 @@
           const record = dailyRecords.get(date);
           if (!record || !summary.shifts) continue;
           for (const key of ["day","night"]) {
-            const a = summary.shifts[key], b = record.shifts[key];
-            if (a?.goodKg !== b?.goodKg || a?.totalKg !== b?.totalKg) {
-              throw new Error(date + " 班次数据与总表不符 / Check shift totals");
-            }
+            record.shifts[key] = reconcileShift(date,summary.shifts[key],record.shifts[key]);
           }
-          record.shifts = summary.shifts;
           applyProductionFormula(record, PetProductionMetrics.sumShifts(record.shifts));
         }
         const downtimeRows = workbook.sheets.get("每小时产量") || [];
@@ -1348,7 +1364,7 @@
           const merged = new Map(data.syncedAt || localOverride ? data.dailyRecords.map(r=>[r.date,r]) : []);
           for (const incoming of parsed.production.dailyRecords) {
             const stored = merged.get(incoming.date);
-            if (stored && ["day","night"].some(key=>PetProductionMetrics.shiftStats(stored,key).reported &&
+            if (stored && ["day","night"].some(key=>(!stored.shifts || PetProductionMetrics.shiftStats(stored,key).reported) &&
                 !PetProductionMetrics.shiftStats(incoming,key).reported)) {
               throw new Error(incoming.date+" 缺少已报班次 / Cannot replace a reported shift");
             }
@@ -1358,14 +1374,8 @@
             dailyRecords: [...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)),
             selectedDate: parsed.production.selectedDate
           };
-          patch.qualityByDate = {
-            ...parsed.production.qualityByDate,
-            ...patch.qualityByDate
-          };
-          patch.thicknessByDate = {
-            ...parsed.production.thicknessByDate,
-            ...patch.thicknessByDate
-          };
+          patch.qualityByDate = mergeReports(parsed.production.qualityByDate,data.qualityByDate,patch.qualityByDate);
+          patch.thicknessByDate = mergeReports(parsed.production.thicknessByDate,data.thicknessByDate,patch.thicknessByDate);
         }
         data = PetQualityImport.mergeDashboardSources(data, patch);
         data.syncedAt = new Date().toISOString();
@@ -1478,6 +1488,7 @@
           record.shifts ||= {};
           record.shifts[parsed.shift] = parsed.values;
           if (!PetProductionMetrics.validDowntime(parsed.downtime,720)) throw new Error(parsed.date+" 停机时长异常 / Check downtime");
+          if (parsed.downtimeUnverified) record.downtimeUnverified = true;
           record.downtime.changeover += parsed.downtime.changeover;
           record.downtime.production += parsed.downtime.production;
           record.downtime.equipment += parsed.downtime.equipment;
@@ -1501,6 +1512,7 @@
       const date = `${fallbackMonth}-${String(fallbackDay).padStart(2, "0")}`;
       const outputRows = rows.slice(dateRowIndex + 3, dateRowIndex + 15);
       const statsRows = rows.slice(dateRowIndex + 21, dateRowIndex + 26);
+      const running = numberAfterLabelInRows(statsRows,"Running hours");
       const goodKg = numberAfterLabelInRows(outputRows, "Goods", 8, 13);
       const rejectKg = numberAfterLabelInRows(outputRows, "Reject", 8, 13);
       const badProductKg = numberAfterLabelInRows(outputRows, "Rej Roll", 8, 13);
@@ -1534,16 +1546,16 @@
         material: "15%新料 / 85%回料",
         productionBreakdown
       };
-      return {
-        date,
-        shift,
-        values: {goodKg,rejectKg,badProductKg,flakesKg,purgingKg,lossKg,totalKg,goodRolls:goodsRolls,badRolls:rejectRolls},
-        downtime: {
+      const downtime = {
           changeover: hoursToMinutes(numberAfterLabelInRows(statsRows, "Change Spec")),
           production: hoursToMinutes(numberAfterLabelInRows(statsRows, "Production Abnormal")),
           equipment: hoursToMinutes(numberAfterLabelInRows(statsRows, "Machinary abnormal") || numberAfterLabelInRows(statsRows, "Machinery abnormal")),
           maintenance: hoursToMinutes(numberAfterLabelInRows(statsRows, "Planned Maintenance"))
-        },
+      };
+      const minutes=hoursToMinutes(running)+Object.values(downtime).reduce((sum,n)=>sum+n,0);
+      return {
+        date, shift, downtime, downtimeUnverified: minutes !== 720,
+        values: {goodKg,rejectKg,badProductKg,flakesKg,purgingKg,lossKg,totalKg,goodRolls:goodsRolls,badRolls:rejectRolls},
         record
       };
     }
@@ -1578,16 +1590,23 @@
         maintenance: findColumn(header, ["规划维保", "计划维保", "Maintenance"])
       };
       let lastDay = 0;
+      const checked = new Set();
       for (const row of values.slice(headerRowIndex + 1)) {
         const explicitDay = parseDay(row[columns.date]);
         if (explicitDay) lastDay = explicitDay;
         if (!lastDay || !parseShiftValue(row[columns.shift])) continue;
-        const record = ensureParsedRecord(records, `${month}-${String(lastDay).padStart(2, "0")}`);
-        record.downtime.changeover += hoursToMinutes(row[columns.changeover]);
-        record.downtimeUnverified = false;
-        record.downtime.production += hoursToMinutes(row[columns.production]);
-        record.downtime.equipment += hoursToMinutes(row[columns.equipment]);
-        record.downtime.maintenance += hoursToMinutes(row[columns.maintenance]);
+        const record = records.get(`${month}-${String(lastDay).padStart(2, "0")}`);
+        const shift = parseShiftValue(row[columns.shift]);
+        if (!record?.shifts?.[shift]) continue;
+        const id = record.date + shift;
+        const hours = downtimeCategories.map(({key})=>Number(String(row[columns[key]] ?? "").trim() || NaN));
+        if (!hours.every(Number.isFinite)) continue;
+        if (checked.has(id) || hours.some(h=>h<0) || hours.reduce((s,v)=>s+v,0)>12) {
+          throw new Error(record.date+" 停机时间异常 / Check shift hours");
+        }
+        checked.add(id);
+        downtimeCategories.forEach(({key},i)=>record.downtime[key]+=hoursToMinutes(hours[i]));
+        record.downtimeUnverified = ["day","night"].some(k=>record.shifts[k] && !checked.has(record.date+k));
       }
     }
 

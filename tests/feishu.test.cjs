@@ -66,3 +66,8 @@ test("late night report replaces pending state but stale day cannot erase it", (
   assert.throws(()=>review(next,input),/night/);
   assert.throws(()=>review({dailyRecords:[{date,nightRollsKg:[12]}]},input),/night/);
 });
+
+test("a single shift cannot replace legacy production without two verified shifts",()=>{
+  const stored={date,productionBreakdown:{goodKg:1800},dayRollsKg:[900],nightRollsKg:[]};
+  assert.throws(()=>review({dailyRecords:[stored]},input),/legacy/);
+});
