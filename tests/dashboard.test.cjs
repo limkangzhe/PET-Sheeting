@@ -66,3 +66,22 @@ test('protect existing reports from an older JSON backup, except explicit qualit
   assert.equal(app.mergeReports({d:5},{d:17},{}).d,17);
   assert.equal(app.mergeReports({d:5},{d:17},{d:21}).d,21);
 });
+
+test('readers choose the freshest valid report independent of delivery order',async()=>{
+  const app=dashboard();
+  app.syncedDataUrls=()=>['raw','pages'];
+  app.gitBlobSha=async raw=>JSON.parse(raw).source;
+  app.AbortSignal=AbortSignal;
+  for(const newer of ['raw','pages']){
+    app.fetch=async source=>({ok:true,text:async()=>JSON.stringify({
+      source, syncedAt:source===newer?'2026-01-02':'2026-01-01', dailyRecords:[{date:'2026-01-01'}]
+    })});
+    const report=await app.fetchSyncedPayload();
+    assert.equal(report.source,newer);
+    assert.equal(report.cloudSha,newer);
+  }
+  app.fetch=async source=>({ok:true,text:async()=>JSON.stringify({
+    source, syncedAt:'2026-01-01', dailyRecords:source==='pages'?[{date:'2026-01-01'}]:[]
+  })});
+  assert.equal((await app.fetchSyncedPayload()).source,'pages');
+});

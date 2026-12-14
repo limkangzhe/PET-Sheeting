@@ -2153,21 +2153,22 @@
     }
 
     async function fetchSyncedPayload() {
-      let lastError = null;
-      for (const url of syncedDataUrls()) {
-        try {
-          const response = await fetch(url, { cache: "no-store" });
-          if (response.ok) {
-            const raw = await response.text();
-            return {...JSON.parse(raw), cloudSha: await gitBlobSha(raw)};
-          }
-          lastError = new Error(`Data file read failed: ${response.status}`);
-        } catch (error) {
-          lastError = error;
+      // The raw GitHub CDN and Pages may update in either order.
+      const responses = await Promise.allSettled(syncedDataUrls().map(async url => {
+        const response = await fetch(url, {cache:"no-store", signal:AbortSignal.timeout?.(10000)});
+        if (!response.ok) throw new Error("Data file read failed: " + response.status);
+        const raw = await response.text();
+        const payload = JSON.parse(raw);
+        if (!Array.isArray(payload.dailyRecords) || !payload.dailyRecords.length ||
+            !payload.dailyRecords.every(r=>/^\d{4}-\d{2}-\d{2}$/.test(r?.date))) {
+          throw new Error("Missing production records");
         }
-      }
-      if (lastError) throw lastError;
-      return null;
+        return {payload,raw,time:Date.parse(payload.syncedAt) || 0};
+      }));
+      const candidates = responses.filter(r=>r.status==="fulfilled").map(r=>r.value);
+      if (!candidates.length) throw responses[0].reason;
+      const latest = candidates.sort((a,b)=>b.time-a.time)[0];
+      return {...latest.payload,cloudSha:await gitBlobSha(latest.raw)};
     }
 
     function editSyncSettings() {
