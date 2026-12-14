@@ -1,0 +1,44 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const PetProductionMetrics = require('../production-metrics.js');
+
+function dashboard() {
+  const html = fs.readFileSync('index.html','utf8');
+  const script = html.split('<script>').pop().split('    el("entryToggle").addEventListener')[0];
+  const ctx = vm.createContext({PetProductionMetrics,PetQualityImport:{createPanelSizePersistence(){}},localStorage:{getItem(){return null}}});
+  vm.runInContext(script,ctx);
+  return ctx;
+}
+
+test('summary keeps both reject columns, ignores crushed material and does not invent rolls',()=>{
+  const app=dashboard();
+  const values=[['Date','Shift','成品','不良品','边料破碎','机头料','无形损耗','不良品破碎','不合格品 Kg','合格品卷材','不合格品卷材','产量'],
+    [1,'Morning',900,12,40,3,5,400,40,3,1,1000],[1,'Night',0,0,0,0,0,0,0,0,0,0]];
+  const record=app.parseTotalProductionRows(values,'2026-01').get('2026-01-01');
+  assert.equal(record.productionBreakdown.rejectKg,52);
+  assert.equal(record.productionBreakdown.totalKg,1000);
+  assert.equal(record.dayRollsKg.length,0);
+  assert.equal(app.rollStats(record).count,4);
+  assert.equal(PetProductionMetrics.shiftStats(record,'day').average,300);
+  assert.equal(PetProductionMetrics.shiftStats(record,'night').reported,false);
+});
+
+test('daily blocks read late Rej Roll cells, and repeated shift labels need the summary',()=>{
+  const app=dashboard();
+  const rows=Array.from({length:60},()=>[]);
+  for(const i of [3,33]){
+    rows[i]=['Date',1,'Shift','Morning'];
+    rows[i+1]=['Goods Roll',3,'Rej Roll',1];
+    rows[i+4][9]='Goods'; rows[i+4][10]=i===3?900:1000;
+    rows[i+13][9]='Rej Roll';rows[i+13][10]=40;
+  }
+  const book={sheets:new Map([['1',rows]])};
+  assert.equal(app.parseDailyBlockRows(rows,3,'2026-01',1).record.productionBreakdown.rejectKg,40);
+  assert.throws(()=>app.parseDailyWorksheets(book,'2026-01'),/班次/);
+  const summary=new Map([['2026-01-01',{shifts:{day:{goodKg:900},night:{goodKg:1000}}}]]);
+  const r=app.parseDailyWorksheets(book,'2026-01',summary).get('2026-01-01');
+  assert.equal(app.rollStats(r).nightKg,1000);
+  assert.equal(r.productionBreakdown.rejectKg,80);
+});

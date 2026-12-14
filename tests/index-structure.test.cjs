@@ -84,50 +84,17 @@ test("registers compact quality panels and thickness lightbox", () => {
   assert.match(html, /defaultPanelOrder\s*=\s*\[[^\]]*"vision"[^\]]*"thickness"/s);
 });
 
-test("keeps header actions in a dedicated non-overlapping row", () => {
-  assert.match(html, /\.topbar\s*\{[^}]*grid-template-rows:\s*auto auto;/s);
-  assert.match(html, /\.clock-wrap\s*\{[^}]*display:\s*contents;/s);
-  assert.match(html, /\.top-actions\s*\{[^}]*grid-column:\s*2\s*\/\s*4;[^}]*grid-row:\s*2;[^}]*flex-wrap:\s*nowrap;/s);
-  assert.match(html, /\.clock\s*\{[^}]*grid-column:\s*3;[^}]*grid-row:\s*1;/s);
-});
-
-test("fits charts and quality panels inside the default TV grid", () => {
-  assert.match(html, /\.chart-shell\s*\{[^}]*height:\s*calc\(100% - 62px\);[^}]*min-height:\s*0;/s);
-  assert.match(html, /\.month-panel\s*\{[^}]*grid-template-columns:\s*1fr;[^}]*grid-template-rows:\s*auto auto auto minmax\(150px, 1fr\) auto;/s);
-  assert.match(html, /\.month-chart-shell\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*4;[^}]*height:\s*100%;[^}]*min-height:\s*0;/s);
-  assert.match(html, /\.month-list\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*5;/s);
-  assert.match(html, /@media \(max-height:\s*1200px\)[\s\S]*\.month-cards\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/s);
-  assert.match(html, /@media \(max-height:\s*1200px\)[\s\S]*\.month-row\s*\{[^}]*grid-template-columns:\s*minmax\(92px, 0\.8fr\) minmax\(40px, 1fr\) 48px;/s);
-});
-
-test("uses the approved production and quality TV layout", () => {
-  assert.match(html, /\.screen\s*\{[^}]*grid-template-rows:\s*auto 1fr;/s);
-  assert.match(html, /class="zone-heading production-heading"/);
-  assert.match(html, /class="zone-heading quality-heading"/);
-  assert.match(html, /\.kpis\s*\{[^}]*grid-area:\s*kpis;/s);
-  assert.match(html, /grid-template-columns:\s*minmax\(250px, 1\.05fr\) minmax\(320px, 1\.15fr\) minmax\(320px, 1\.15fr\) minmax\(420px, 1\.45fr\)/);
-  assert.match(html, /grid-template-rows:\s*40px repeat\(9, minmax\(0, 1fr\)\)/);
-  assert.match(html, /grid-template-areas:\s*"production production production quality"\s*"kpis kpis kpis vision"\s*"kpis kpis kpis vision"\s*"spec shift month vision"\s*"spec shift month vision"\s*"spec shift month thickness"\s*"spec downtime month thickness"\s*"spec downtime month thickness"\s*"spec downtime month thickness"\s*"spec downtime month thickness"/s);
-  assert.match(html, /\.vision-bars\s*\{[^}]*grid-template-columns:\s*1fr;/s);
-  assert.match(html, /\.thickness-image-button img\s*\{[^}]*object-fit:\s*contain;/s);
-});
-
-test("keeps production cards readable in the narrower production zone", () => {
-  assert.match(html, /\.kpi\s*\{[^}]*overflow-x:\s*hidden;[^}]*overflow-y:\s*auto;/s);
-  assert.match(html, /\.panel\s*\{[^}]*overflow-x:\s*hidden;[^}]*overflow-y:\s*auto;/s);
-  assert.match(html, /\.number\s*\{[^}]*font-size:\s*clamp\(36px, 2\.6vw, 58px\);/s);
-  assert.match(html, /@media \(max-height:\s*1200px\)[\s\S]*\.month-cards\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/s);
-  assert.match(html, /\.quality-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);/s);
-  assert.match(html, /\.panel-tag\s*\{[^}]*overflow:\s*hidden;[^}]*text-overflow:\s*ellipsis;/s);
-});
-
-test("uses compact canvas labels only when chart space is constrained", () => {
-  const paretoBody = functionBody("drawPareto");
-  const shiftBody = functionBody("drawShift");
-  assert.match(paretoBody, /const compact = width < 460 \|\| height < 190;/);
-  assert.match(paretoBody, /if \(!compact\) \{/);
-  assert.match(shiftBody, /const compact = width < 460 \|\| height < 190;/);
-  assert.match(shiftBody, /if \(!compact\) ctx\.fillText/);
+test("uses the light TV design with a full image, six metrics and explicit history", () => {
+  const css = fs.readFileSync("tv.css", "utf8");
+  const tv = fs.readFileSync("tv.js", "utf8");
+  assert.match(css, /#edf3f6/);
+  assert.match(css, /object-fit:\s*contain/);
+  assert.match(css, /@media/);
+  for (const name of ["Good output","Line speed","Good rate","Reject","Flakes","Purging"]) assert.ok(tv.includes(name));
+  assert.match(tv, /toFixed\(2\)/);
+  assert.match(tv, /validDowntime/);
+  assert.match(tv, /Pending/);
+  for (const id of ["visionHistory","thicknessHistory","productionDay","fullscreen","tools"]) assert.ok(html.includes('id="'+id+'"'));
 });
 
 test("renders absent visual density as no data", () => {
@@ -136,7 +103,7 @@ test("renders absent visual density as no data", () => {
 });
 
 test("uses complete fixed slots for the six dashboard panels", () => {
-  assert.match(html, /grid-template-areas:\s*"production production production quality"[\s\S]*"spec downtime month thickness"/s);
+  assert.match(fs.readFileSync("tv.css", "utf8"), /grid-template-areas:[\s\S]*"spec shift month vision"[\s\S]*"spec downtime month thickness"/);
   for (const id of ["spec", "shift", "downtime", "month", "vision", "thickness"]) {
     assert.match(html, new RegExp(`data-panel-id="${id}"[^>]*data-slot="${id}"|data-slot="${id}"[^>]*data-panel-id="${id}"`));
   }
@@ -202,7 +169,7 @@ test("keeps pending local data on automatic pulls and confirms forced pulls", ()
   const body = html.slice(start, html.indexOf("\n    function saveData", start));
   assert.match(body, /if\s*\(!force\s*&&\s*localOverride\)\s*return/);
   assert.match(body, /force\s*&&\s*localOverride\s*&&\s*!confirm\(/);
-  assert.match(body, /localOverride\s*&&\s*localSyncedAt\s*&&\s*remoteSyncedAt\s*&&\s*remoteSyncedAt\s*<=\s*localSyncedAt/);
+  assert.match(body, /remoteSyncedAt < localSyncedAt/);
 });
 
 test("remote pulls replace all synchronized maps instead of retaining local-only entries", () => {

@@ -4,1091 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PET Sheet Production Dashboard</title>
+  <link rel="stylesheet" href="tv.css">
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #10252d;
-      --bg-deep: #0b1c22;
-      --panel: #17323b;
-      --panel-strong: #1d3a44;
-      --border: #2b444c;
-      --text: #f2fbfc;
-      --muted: #a8c0c6;
-      --cyan: #35d2e6;
-      --green: #58d68d;
-      --amber: #ffbd45;
-      --red: #ff5b5f;
-      --blue: #6ea8ff;
-      --shadow: 0 18px 55px rgba(0, 0, 0, 0.34);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-      min-height: 100%;
-      margin: 0;
-      background:
-        linear-gradient(180deg, rgba(22, 53, 63, 0.88), rgba(11, 28, 34, 0.97)),
-        repeating-linear-gradient(90deg, transparent 0 74px, rgba(255, 255, 255, 0.025) 75px),
-        var(--bg);
-      color: var(--text);
-      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
-      letter-spacing: 0;
-      overflow: hidden;
-    }
-
-    body::before {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 72%);
-    }
-
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
-
-    .screen {
-      width: 100vw;
-      height: 100vh;
-      min-width: 1180px;
-      min-height: 660px;
-      padding: clamp(14px, 1.2vw, 24px);
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: clamp(12px, 0.9vw, 18px);
-    }
-
-    .topbar {
-      height: clamp(104px, 10.5vh, 126px);
-      display: grid;
-      grid-template-columns: minmax(480px, 1.05fr) minmax(500px, 1fr) minmax(250px, 0.6fr);
-      grid-template-rows: auto auto;
-      align-items: center;
-      column-gap: 18px;
-      row-gap: 8px;
-      border-bottom: 1px solid rgba(53, 210, 230, 0.2);
-      position: relative;
-    }
-
-    .topbar::after {
-      position: absolute;
-      left: 50%;
-      bottom: -1px;
-      width: min(520px, 34vw);
-      height: 2px;
-      transform: translateX(-50%);
-      content: "";
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-    }
-
-    .plant {
-      grid-row: 1 / 3;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .plant-mark {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(53, 210, 230, 0.5);
-      background: linear-gradient(145deg, rgba(53, 210, 230, 0.18), rgba(88, 214, 141, 0.08));
-      box-shadow: inset 0 0 22px rgba(53, 210, 230, 0.16);
-      color: var(--cyan);
-      font-weight: 850;
-      font-size: 18px;
-    }
-
-    .plant-name {
-      margin: 0;
-      font-size: clamp(24px, 1.5vw, 34px);
-      line-height: 1.1;
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .plant-subtitle {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: clamp(14px, 0.9vw, 18px);
-      white-space: nowrap;
-    }
-
-    .headline {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: center;
-      text-align: center;
-      min-width: 0;
-    }
-
-    .headline-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: clamp(22px, 1.3vw, 30px);
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 12px;
-      height: 12px;
-      display: inline-block;
-      background: var(--green);
-      border-radius: 999px;
-      box-shadow: 0 0 16px rgba(88, 214, 141, 0.85);
-      animation: pulse 1.7s infinite ease-in-out;
-      flex: 0 0 auto;
-    }
-
-    .headline-meta {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: clamp(16px, 0.85vw, 22px);
-      white-space: nowrap;
-    }
-
-    .clock-wrap {
-      display: contents;
-    }
-
-    .clock {
-      grid-column: 3;
-      grid-row: 1;
-      justify-self: end;
-      align-self: center;
-      text-align: right;
-      min-width: 150px;
-    }
-
-    .time {
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(30px, 2.2vw, 44px);
-      font-weight: 850;
-      line-height: 1;
-    }
-
-    .date {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: clamp(14px, 0.9vw, 17px);
-      white-space: nowrap;
-    }
-
-    .top-actions {
-      grid-column: 2 / 4;
-      grid-row: 2;
-      justify-self: end;
-      align-self: start;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-      justify-content: flex-end;
-    }
-
-    .entry-button,
-    .panel-button {
-      border: 1px solid rgba(53, 210, 230, 0.35);
-      border-radius: 8px;
-      background: rgba(53, 210, 230, 0.1);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .entry-button {
-      min-height: 32px;
-      padding: 7px 10px;
-      color: var(--cyan);
-      font-size: 12px;
-    }
-
-    @media (max-width: 1500px) {
-      .topbar {
-        grid-template-columns: minmax(430px, 1fr) minmax(430px, 1fr) minmax(220px, 0.5fr);
-      }
-
-      .plant-name {
-        font-size: 24px;
-      }
-
-      .headline-title {
-        font-size: 22px;
-      }
-
-      .headline-meta {
-        font-size: 15px;
-      }
-
-      .entry-button {
-        min-height: 30px;
-        padding: 6px 8px;
-        font-size: 10px;
-      }
-
-      .clock {
-        min-width: 130px;
-      }
-
-      .time {
-        font-size: 30px;
-      }
-    }
-
-    .file-input {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .entry-button:hover,
-    .panel-button:hover {
-      border-color: rgba(53, 210, 230, 0.62);
-      background: rgba(53, 210, 230, 0.16);
-    }
-
-    .sync-retry {
-      border-color: rgba(255, 189, 69, 0.72);
-      background: rgba(255, 189, 69, 0.16);
-      color: var(--amber);
-    }
-
-    .sync-retry:hover {
-      border-color: var(--amber);
-      background: rgba(255, 189, 69, 0.24);
-    }
-
-    .dual {
-      display: inline-grid;
-      gap: 2px;
-      line-height: 1.12;
-    }
-
-    .dual small {
-      color: var(--muted);
-      font-size: 0.64em;
-      font-weight: 700;
-      text-transform: none;
-    }
-
-    .kpis {
-      grid-area: kpis;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(14px, 1vw, 20px);
-      min-height: 136px;
-    }
-
-    .card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(122, 157, 166, 0.24);
-      border-radius: 8px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
-        var(--panel);
-      box-shadow: var(--shadow);
-    }
-
-    .card::before {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      content: "";
-      background: var(--accent, var(--cyan));
-      box-shadow: 0 0 24px var(--accent, var(--cyan));
-    }
-
-    .kpi {
-      min-height: 136px;
-      padding: 14px 12px 12px 18px;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 6px;
-      resize: both;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    .kpi-label,
-    .panel-title,
-    .metric-label {
-      color: var(--muted);
-      font-size: clamp(15px, 0.95vw, 18px);
-      font-weight: 700;
-    }
-
-    .kpi-value {
-      align-self: center;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .number {
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(36px, 2.6vw, 58px);
-      line-height: 0.96;
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .unit {
-      color: var(--muted);
-      font-size: clamp(14px, 0.82vw, 18px);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .kpi-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: clamp(13px, 0.82vw, 16px);
-      min-width: 0;
-    }
-
-    .kpi-foot span:first-child {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .trend {
-      padding: 4px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      color: var(--accent, var(--cyan));
-      background: rgba(255, 255, 255, 0.035);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .main-grid {
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(250px, 1.05fr) minmax(320px, 1.15fr) minmax(320px, 1.15fr) minmax(420px, 1.45fr);
-      grid-template-rows: 40px repeat(9, minmax(0, 1fr));
-      grid-template-areas:
-        "production production production quality"
-        "kpis kpis kpis vision"
-        "kpis kpis kpis vision"
-        "spec shift month vision"
-        "spec shift month vision"
-        "spec shift month thickness"
-        "spec downtime month thickness"
-        "spec downtime month thickness"
-        "spec downtime month thickness"
-        "spec downtime month thickness";
-      column-gap: clamp(10px, 0.72vw, 16px);
-      row-gap: clamp(7px, 0.48vw, 10px);
-      overflow: hidden;
-    }
-
-    .zone-heading {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      color: var(--cyan);
-      font-size: clamp(20px, 1.25vw, 27px);
-      font-weight: 850;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .zone-heading::before,
-    .zone-heading::after {
-      height: 1px;
-      flex: 1 1 auto;
-      content: "";
-      background: linear-gradient(90deg, transparent, rgba(53, 210, 230, 0.72));
-    }
-
-    .zone-heading::after {
-      background: linear-gradient(90deg, rgba(53, 210, 230, 0.72), transparent);
-    }
-
-    .production-heading { grid-area: production; }
-    .quality-heading { grid-area: quality; }
-
-    .panel {
-      box-sizing: border-box;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      min-width: min(180px, 100%);
-      min-height: min(140px, 100%);
-      padding: clamp(16px, 1vw, 22px);
-      resize: both;
-      overflow-x: hidden;
-      overflow-y: auto;
-      justify-self: stretch;
-      align-self: stretch;
-    }
-
-    .panel[data-slot="spec"] { grid-area: spec; }
-    .panel[data-slot="shift"] { grid-area: shift; }
-    .panel[data-slot="downtime"] { grid-area: downtime; }
-    .panel[data-slot="month"] { grid-area: month; }
-    .panel[data-slot="vision"] { grid-area: vision; }
-    .panel[data-slot="thickness"] { grid-area: thickness; }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 15px;
-    }
-
-    .panel-header > * {
-      min-width: 0;
-    }
-
-    .panel-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-size: clamp(19px, 1.15vw, 24px);
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .panel-title::before {
-      width: 8px;
-      height: 24px;
-      content: "";
-      background: var(--accent, var(--cyan));
-      box-shadow: 0 0 16px var(--accent, var(--cyan));
-    }
-
-    .panel-tag {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--muted);
-      font-size: clamp(13px, 0.82vw, 15px);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .spec-panel {
-      --accent: var(--cyan);
-      display: grid;
-      grid-template-rows: auto auto auto 1fr;
-    }
-
-    .line-status {
-      margin-bottom: 14px;
-      padding: 16px;
-      border: 1px solid rgba(53, 210, 230, 0.22);
-      border-radius: 8px;
-      background: linear-gradient(145deg, rgba(53, 210, 230, 0.12), rgba(88, 214, 141, 0.05));
-    }
-
-    .line-name {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--text);
-      font-size: clamp(24px, 1.55vw, 34px);
-      font-weight: 850;
-    }
-
-    .run-state {
-      padding: 6px 10px;
-      border: 1px solid rgba(88, 214, 141, 0.44);
-      border-radius: 999px;
-      color: var(--green);
-      font-size: clamp(14px, 0.86vw, 17px);
-      font-weight: 850;
-      background: rgba(88, 214, 141, 0.08);
-      white-space: nowrap;
-    }
-
-    .line-progress {
-      position: relative;
-      height: 13px;
-      margin-top: 16px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .line-progress span {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 72%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-      box-shadow: 0 0 24px rgba(53, 210, 230, 0.3);
-      transition: width 300ms ease;
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .metric {
-      min-height: 88px;
-      padding: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.035);
-    }
-
-    .metric-value {
-      margin-top: 9px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(22px, 1.35vw, 31px);
-      font-weight: 850;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .roll-strip {
-      margin-bottom: 12px;
-      padding: 12px 13px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.032);
-    }
-
-    .roll-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--muted);
-      font-size: clamp(14px, 0.86vw, 17px);
-      font-weight: 750;
-    }
-
-    .roll-head-spaced {
-      margin-top: 10px;
-    }
-
-    .roll-list {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 52px;
-      overflow: hidden;
-    }
-
-    .roll-chip {
-      padding: 4px 7px;
-      border: 1px solid rgba(53, 210, 230, 0.24);
-      border-radius: 6px;
-      color: rgba(237, 246, 247, 0.84);
-      background: rgba(53, 210, 230, 0.06);
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .spec-list {
-      display: grid;
-      grid-auto-rows: minmax(48px, auto);
-      gap: 8px;
-      min-height: 0;
-    }
-
-    .spec-row {
-      display: grid;
-      grid-template-columns: 132px 1fr;
-      gap: 12px;
-      align-items: center;
-      padding: 0 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .spec-key {
-      color: var(--muted);
-      font-size: clamp(14px, 0.86vw, 17px);
-      white-space: nowrap;
-    }
-
-    .spec-val {
-      color: var(--text);
-      font-size: clamp(19px, 1.12vw, 25px);
-      font-weight: 850;
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .panel[draggable="true"] .panel-header {
-      cursor: grab;
-    }
-
-    .panel.dragging {
-      opacity: 0.42;
-      outline: 2px dashed rgba(53, 210, 230, 0.55);
-    }
-
-    .panel.drag-over {
-      border-color: rgba(53, 210, 230, 0.72);
-      box-shadow: 0 0 0 2px rgba(53, 210, 230, 0.12), var(--shadow);
-    }
-
-    .pareto-panel {
-      --accent: var(--amber);
-    }
-
-    .shift-panel {
-      --accent: var(--blue);
-    }
-
-    .month-panel {
-      --accent: var(--green);
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto minmax(150px, 1fr) auto;
-      row-gap: 8px;
-    }
-
-    .month-panel > .panel-header,
-    .month-panel > .month-cards,
-    .month-panel > .quality-grid {
-      grid-column: 1 / -1;
-    }
-
-    .vision-panel,
-    .thickness-panel {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 10px;
-      padding: clamp(14px, 0.9vw, 18px);
-    }
-
-    .vision-panel {
-      --accent: var(--cyan);
-    }
-
-    .thickness-panel {
-      --accent: var(--blue);
-    }
-
-    .vision-panel .panel-header,
-    .thickness-panel .panel-header {
-      margin-bottom: 0;
-    }
-
-    .vision-summary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
-      min-height: 0;
-    }
-
-    .vision-summary > div {
-      min-width: 0;
-      padding: 0 12px;
-      border-left: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .vision-summary > div:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-
-    .vision-summary > div:last-child {
-      padding-right: 0;
-    }
-
-    .vision-summary strong,
-    .vision-summary span {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .vision-summary strong {
-      color: var(--text);
-      font-size: clamp(28px, 1.85vw, 40px);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .vision-summary span {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: clamp(13px, 0.82vw, 15px);
-      font-weight: 700;
-    }
-
-    .vision-bars {
-      display: grid;
-      grid-template-columns: 1fr;
-      align-content: start;
-      gap: 14px;
-      min-height: 0;
-    }
-
-    .vision-panel > div {
-      min-height: 0;
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 18px;
-    }
-
-    .vision-bar {
-      min-width: 0;
-    }
-
-    .vision-bar-label,
-    .vision-bar-value {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .vision-bar-label {
-      color: var(--muted);
-      font-size: clamp(14px, 0.9vw, 17px);
-      font-weight: 700;
-    }
-
-    .vision-bar-value {
-      margin-top: 4px;
-      color: var(--text);
-      font-size: clamp(17px, 1.05vw, 21px);
-      font-variant-numeric: tabular-nums;
-      font-weight: 850;
-    }
-
-    .vision-bar-track {
-      height: 10px;
-      margin-top: 7px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .vision-bar-fill {
-      height: 100%;
-      min-width: 3px;
-      background: var(--cyan);
-    }
-
-    .vision-empty {
-      grid-column: 1 / -1;
-      align-self: center;
-      color: var(--muted);
-      font-size: clamp(13px, 0.82vw, 15px);
-      font-weight: 700;
-    }
-
-    .thickness-image-button {
-      width: 100%;
-      min-height: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(110, 168, 255, 0.4);
-      border-radius: 6px;
-      background: rgba(110, 168, 255, 0.08);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .thickness-image-button:hover:not(:disabled) {
-      border-color: rgba(110, 168, 255, 0.78);
-      background: rgba(110, 168, 255, 0.14);
-    }
-
-    .thickness-image-button:disabled {
-      cursor: not-allowed;
-    }
-
-    .thickness-image-button img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .thickness-empty {
-      font-size: clamp(13px, 0.82vw, 15px);
-      font-weight: 700;
-    }
-
-    .month-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .month-card {
-      min-height: 96px;
-      padding: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.035);
-    }
-
-    .month-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 18px;
-      font-weight: 750;
-    }
-
-    .month-card strong {
-      display: block;
-      margin-top: 9px;
-      color: var(--text);
-      font-size: clamp(45px, 3.3vw, 63px);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .quality-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .quality-item {
-      min-height: 74px;
-      padding: 10px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      text-align: center;
-    }
-
-    .quality-item strong {
-      display: block;
-      font-size: clamp(33px, 2.3vw, 45px);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .quality-item span {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .month-chart-shell {
-      grid-column: 1;
-      grid-row: 4;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      margin-bottom: 0;
-      position: relative;
-    }
-
-    .month-list {
-      grid-column: 1;
-      grid-row: 5;
-      min-height: 0;
-      display: grid;
-      align-content: start;
-      gap: 9px;
-    }
-
-    .month-row {
-      display: grid;
-      grid-template-columns: 188px 1fr 70px;
-      align-items: center;
-      gap: 10px;
-      color: rgba(237, 246, 247, 0.88);
-      font-size: clamp(16px, 1vw, 20px);
-    }
-
-    .month-row span:first-child {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .bar-track {
-      height: 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-      min-width: 3px;
-    }
-
-    .chart-shell {
-      width: 100%;
-      height: calc(100% - 62px);
-      min-height: 0;
-      position: relative;
-    }
-
-    @media (max-height: 1200px) {
-      .month-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
-        margin-bottom: 8px;
-      }
-
-      .month-card {
-        min-height: 76px;
-        padding: 8px 10px;
-      }
-
-      .month-card span {
-        font-size: 13px;
-        line-height: 1.15;
-      }
-
-      .month-card strong {
-        margin-top: 5px;
-        font-size: clamp(36px, 2.2vw, 44px);
-      }
-
-      .quality-grid {
-        gap: 6px;
-        margin-bottom: 8px;
-      }
-
-      .quality-item {
-        min-height: 58px;
-        padding: 7px 5px;
-      }
-
-      .quality-item strong {
-        font-size: clamp(27px, 1.8vw, 34px);
-      }
-
-      .quality-item span {
-        margin-top: 3px;
-        font-size: 11px;
-      }
-
-      .month-list {
-        gap: 6px;
-      }
-
-      .month-row {
-        grid-template-columns: minmax(92px, 0.8fr) minmax(40px, 1fr) 48px;
-        gap: 6px;
-        font-size: 12px;
-      }
-
-      .bar-track {
-        height: 9px;
-      }
-
-      .vision-panel,
-      .thickness-panel {
-        padding: 14px 16px;
-        gap: 8px;
-      }
-
-      .vision-panel .panel-title,
-      .thickness-panel .panel-title {
-        font-size: 20px;
-      }
-
-      .vision-panel .panel-title::before,
-      .thickness-panel .panel-title::before {
-        width: 7px;
-        height: 22px;
-      }
-
-      .vision-summary > div {
-        padding: 0 8px;
-      }
-
-      .vision-summary strong {
-        font-size: 32px;
-      }
-
-      .vision-summary span {
-        margin-top: 2px;
-        font-size: 13px;
-      }
-
-      .vision-bars {
-        gap: 12px;
-      }
-
-      .vision-panel > div {
-        gap: 14px;
-      }
-
-      .vision-bar-label {
-        font-size: 14px;
-      }
-
-      .vision-bar-value {
-        margin-top: 3px;
-        font-size: 17px;
-      }
-
-      .vision-bar-track {
-        height: 8px;
-        margin-top: 5px;
-      }
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .mini-footer {
-      position: fixed;
-      right: clamp(18px, 1.5vw, 30px);
-      bottom: 8px;
-      color: rgba(143, 164, 170, 0.72);
-      font-size: 12px;
-      pointer-events: none;
-    }
-
     .thickness-lightbox {
       position: fixed;
       inset: 0;
@@ -1130,7 +47,7 @@
       height: 44px;
       border: 1px solid rgba(242, 251, 252, 0.42);
       border-radius: 6px;
-      background: rgba(23, 50, 59, 0.92);
+      background: white;
       color: var(--text);
       font-size: 32px;
       line-height: 1;
@@ -1163,7 +80,7 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
       border-left: 1px solid rgba(53, 210, 230, 0.32);
-      background: #0d171d;
+      background: #ffffff;
       box-shadow: -24px 0 70px rgba(0, 0, 0, 0.45);
     }
 
@@ -1247,9 +164,9 @@
     .field textarea {
       width: 100%;
       min-width: 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #081116;
+      background: #f5f8fa;
       color: var(--text);
       outline: none;
     }
@@ -1286,7 +203,7 @@
     .panel-button.danger {
       border-color: rgba(255, 91, 95, 0.36);
       background: rgba(255, 91, 95, 0.1);
-      color: #ff8b8e;
+      color: var(--r);
     }
 
     .import-overlay {
@@ -1311,7 +228,7 @@
       overflow: hidden;
       border: 1px solid rgba(53, 210, 230, 0.32);
       border-radius: 8px;
-      background: #0d171d;
+      background: #ffffff;
       box-shadow: var(--shadow);
     }
 
@@ -1384,10 +301,10 @@
       margin: 18px 20px;
       overflow: auto;
       padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line);
       border-radius: 8px;
       color: var(--muted);
-      background: #081116;
+      background: #f5f8fa;
       line-height: 1.45;
     }
 
@@ -1413,7 +330,7 @@
 
     .import-preview-card.error strong,
     .import-preview-card.error span {
-      color: #ff8b8e;
+      color: var(--r);
     }
 
     .import-preview-card.warning strong,
@@ -1432,11 +349,11 @@
     .import-date-field input {
       min-width: 0;
       height: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--line);
       border-radius: 6px;
       padding: 0 8px;
       color: var(--text);
-      background: #0d171d;
+      background: #ffffff;
     }
 
     .import-actions {
@@ -1449,7 +366,7 @@
     }
 
     .panel-button:disabled {
-      border-color: rgba(255, 255, 255, 0.12);
+      border-color: var(--line);
       color: var(--muted);
       background: rgba(255, 255, 255, 0.04);
       cursor: not-allowed;
@@ -1464,248 +381,66 @@
         min-height: 96px;
       }
     }
-
-    @keyframes pulse {
-      0%,
-      100% {
-        transform: scale(0.92);
-        opacity: 0.72;
-      }
-      50% {
-        transform: scale(1.18);
-        opacity: 1;
-      }
-    }
-
-    @media (max-aspect-ratio: 16 / 10) {
-      .screen {
-        min-width: 1024px;
-        overflow: auto;
-      }
-    }
   </style>
 </head>
 <body>
-  <main class="screen" aria-label="PET sheet production dashboard">
-    <header class="topbar">
-      <section class="plant" aria-label="Line information">
-        <div class="plant-mark">PET</div>
-        <div>
-          <h1 class="plant-name">PET 片材生产目视化 / PET Sheet Dashboard</h1>
-          <div class="plant-subtitle">日数据 + 月数据自动统计 / Daily Data + Monthly Auto Summary</div>
-        </div>
-      </section>
-
-      <section class="headline" aria-label="Running status">
-        <div class="headline-title"><span class="status-dot"></span>生产运行中 / Running</div>
-        <div class="headline-meta"><span id="selectedDayText">日数据 / Daily</span> · <span id="selectedMonthText">月数据 / Monthly</span> · <span id="dataSourceText">手动数据 / Manual</span></div>
-      </section>
-
-      <section class="clock-wrap" aria-label="Current time">
-        <div class="top-actions">
-          <button class="entry-button" id="uploadData" type="button">更新数据 / Upload</button>
-          <button class="entry-button" id="syncSettings" type="button">云同步 / Sync</button>
-          <button class="entry-button" id="pullRemote" type="button">立即同步 / Pull</button>
-          <button class="entry-button sync-retry" id="retrySync" type="button" hidden>待同步 / Retry</button>
-          <button class="entry-button" id="downloadData" type="button">下载数据 / Download</button>
-          <button class="entry-button" id="resetLayout" type="button">重置布局 / Layout</button>
-          <button class="entry-button" id="entryToggle" type="button">数据录入 / Data Entry</button>
-        </div>
-        <div class="clock">
-          <div class="time" id="timeNow">--:--:--</div>
-          <div class="date" id="dateNow">----/--/--</div>
-        </div>
-      </section>
+  <main id="tv" aria-label="PET sheet production dashboard">
+    <header>
+      <div class="logo"><b><i aria-hidden="true" style="--ico:url(icons/layers.svg)"></i></b><div><h1>PET 片材生产看板</h1><small>PET Sheet Dashboard</small></div>
+        <div class="line" id="line"></div></div>
+      <div class="nav dates">
+        <label for="productionDay"><i aria-hidden="true" style="--ico:url(icons/calendar.svg)"></i>生产日 <small>Production day</small></label>
+        <select id="productionDay"></select><div class="days" id="days"></div>
+        <span class="tag" id="reported"></span>
+      </div>
+      <div class="nav actions">
+        <span id="source"></span>
+        <button id="retrySync" class="tag" hidden>待同步 / Retry</button>
+        <button class="tool" id="pullRemote" title="立即同步 / Pull" aria-label="立即同步 / Pull"><i aria-hidden="true" style="--ico:url(icons/refresh-cw.svg)"></i></button>
+        <details id="tools"><summary class="tool" title="工具 / Tools" aria-label="工具 / Tools"><i aria-hidden="true" style="--ico:url(icons/settings-2.svg)"></i></summary>
+          <div class="menu">
+            <button id="uploadData">更新报表 / Upload</button>
+            <button id="entryToggle">手动录入 / Data entry</button>
+            <button id="downloadData">下载数据 / Download</button>
+            <button id="syncSettings">云同步设置 / Sync settings</button>
+            <button id="resetLayout">重置布局 / Reset layout</button>
+          </div>
+        </details>
+        <button class="tool" id="fullscreen" title="全屏 / Full screen" aria-label="全屏 / Full screen"><i aria-hidden="true" style="--ico:url(icons/maximize.svg)"></i></button>
+        <div class="clock"><strong id="now"></strong><small>马来西亚 MYT</small></div>
+      </div>
     </header>
-
-    <section class="main-grid" aria-label="Production and quality dashboard">
-      <div class="zone-heading production-heading">生产 / Production</div>
-      <div class="zone-heading quality-heading">质量 / Quality</div>
-
-      <section class="kpis" aria-label="Daily production KPIs">
-      <article class="card kpi" style="--accent: var(--green)">
-        <div class="kpi-label"><span class="dual">日产量<small>Daily Output</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="outputToday">0.0</span>
-          <span class="unit">吨 / t</span>
+    <section class="kpis" id="kpis" aria-label="生产指标 / Production"></section>
+    <div class="main-grid">
+      <article class="card " draggable="true" data-panel-id="spec" data-slot="spec" id="specPanel"></article>
+      <article class="card " draggable="true" data-panel-id="shift" data-slot="shift" id="shiftPanel"></article>
+      <article class="card " draggable="true" data-panel-id="downtime" data-slot="downtime" id="downtimePanel"></article>
+      <article class="card " draggable="true" data-panel-id="month" data-slot="month" id="monthPanel"></article>
+      <article class="card qa" draggable="true" data-panel-id="vision" data-slot="vision" id="visionPanel">
+        <div class="key"><h2><i aria-hidden="true" style="--ico:url(icons/scan-eye.svg)"></i>视觉检测<small>Vision</small></h2>
+          <select id="visionHistory" aria-label="视觉检测报告日期 / Report date"></select></div>
+        <div class="cols" id="visionMetrics">
+          <div><small>缺陷 Defects</small><b id="visionTotal"></b></div>
+          <div><small>密度 Density</small><b id="visionDensity"></b></div>
+          <div><small>工单 Orders</small><b id="visionOrders"></b></div>
         </div>
-        <div class="kpi-foot"><span id="rollSummary">0 卷 / 0 kg</span><span class="trend" id="outputTrend">0.0%</span></div>
+        <div class="vision" id="visionBars"></div>
+        <div class="empty" id="visionEmpty"></div>
       </article>
-
-      <article class="card kpi" style="--accent: var(--cyan)">
-        <div class="kpi-label"><span class="dual">当前线速<small>Line Speed</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="lineSpeed">0</span>
-          <span class="unit">kg/h</span>
-        </div>
-        <div class="kpi-foot"><span id="speedSetText">设定 / Set 0 kg/h</span><span class="trend" id="speedTrend">--</span></div>
+      <article class="card qa" draggable="true" data-panel-id="thickness" data-slot="thickness" id="thicknessPanel">
+        <div class="key"><h2><i aria-hidden="true" style="--ico:url(icons/activity.svg)"></i>厚度趋势<small>Thickness</small></h2>
+          <select id="thicknessHistory" aria-label="厚度趋势报告日期 / Report date"></select></div>
+        <button id="thicknessImage" class="report" title="放大完整原图 / Full report"><img id="thicknessThumb" draggable="false" alt="厚度仪趋势 / Thickness trend"></button>
+        <div class="empty" id="thicknessEmpty"></div>
       </article>
-
-      <article class="card kpi" style="--accent: var(--blue)">
-        <div class="kpi-label"><span class="dual">正品率<small>Good Rate</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="goodRate">0.0</span>
-          <span class="unit">%</span>
-        </div>
-        <div class="kpi-foot"><span id="goodTargetText">目标 / Target 0%</span><span class="trend" id="goodTrend">--</span></div>
-      </article>
-
-      <article class="card kpi" style="--accent: var(--red)">
-        <div class="kpi-label"><span class="dual">废品<small>Reject</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="rejectOutput">0</span>
-          <span class="unit">kg</span>
-        </div>
-        <div class="kpi-foot"><span id="rejectTons">0.0 t</span><span class="trend" id="rejectShare">0.0%</span></div>
-      </article>
-
-      <article class="card kpi" style="--accent: var(--amber)">
-        <div class="kpi-label"><span class="dual">边料<small>Flakes</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="flakesOutput">0</span>
-          <span class="unit">kg</span>
-        </div>
-        <div class="kpi-foot"><span id="flakesTons">0.0 t</span><span class="trend" id="flakesShare">0.0%</span></div>
-      </article>
-
-      <article class="card kpi" style="--accent: var(--cyan)">
-        <div class="kpi-label"><span class="dual">机头料<small>Purging</small></span></div>
-        <div class="kpi-value">
-          <span class="number" id="purgingOutput">0</span>
-          <span class="unit">kg</span>
-        </div>
-        <div class="kpi-foot"><span id="purgingTons">0.0 t</span><span class="trend" id="purgingShare">0.0%</span></div>
-      </article>
-      </section>
-
-      <article class="card panel spec-panel" data-panel-id="spec" data-slot="spec" draggable="true">
-        <div class="panel-header">
-          <div class="panel-title"><span class="dual">日生产信息<small>Daily Production Info</small></span></div>
-          <div class="panel-tag" id="batchStatus">批次进行中 / Batch Running</div>
-        </div>
-
-        <section class="line-status" aria-label="Order progress">
-          <div class="line-name">
-            <span id="lineName">PET-A01 主线 / PET-A01 Main Line</span>
-            <span class="run-state" id="runState">RUN</span>
-          </div>
-          <div class="line-progress" aria-label="Order progress"><span id="orderProgress"></span></div>
-        </section>
-
-        <div class="metric-grid" aria-label="Production specification summary">
-          <div class="metric">
-            <div class="metric-label"><span class="dual">当前规格<small>Spec</small></span></div>
-            <div class="metric-value" id="specNow">透明片材 / Clear Sheet</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label"><span class="dual">厚度<small>Thickness</small></span></div>
-            <div class="metric-value" id="thicknessNow">0.80 mm</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label"><span class="dual">宽度<small>Width</small></span></div>
-            <div class="metric-value" id="widthNow">820 mm</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label"><span class="dual">订单进度<small>Order Progress</small></span></div>
-            <div class="metric-value" id="progressText">72%</div>
-          </div>
-        </div>
-
-        <section class="roll-strip" aria-label="Roll weight summary">
-          <div class="roll-head">
-            <span>早班卷重 / Day Shift Rolls</span>
-            <span id="dayRollSummary">0 卷 / 0 kg / Avg 0 kg</span>
-          </div>
-          <div class="roll-list" id="dayRollList"></div>
-          <div class="roll-head roll-head-spaced">
-            <span>晚班卷重 / Night Shift Rolls</span>
-            <span id="nightRollSummary">0 卷 / 0 kg / Avg 0 kg</span>
-          </div>
-          <div class="roll-list" id="nightRollList"></div>
-          <div class="roll-head roll-head-spaced">
-            <span>产出组成 / Output Mix</span>
-            <span>Good + Reject + Flakes + Purging + Loss</span>
-          </div>
-          <div class="roll-list" id="breakdownList"></div>
-        </section>
-
-        <div class="spec-list" aria-label="Order detail">
-          <div class="spec-row"><span class="spec-key">订单号 / Order No.</span><span class="spec-val" id="orderNo">PO-260513-018</span></div>
-          <div class="spec-row"><span class="spec-key">客户 / Customer</span><span class="spec-val" id="customerNow">华南包装制品</span></div>
-            <div class="spec-row"><span class="spec-key">材料 / Material</span><span class="spec-val" id="materialNow">15%新料 / 85%回料</span></div>
-          <div class="spec-row"><span class="spec-key">牵引状态 / Traction</span><span class="spec-val" id="tractionNow">张力稳定 / Stable Tension</span></div>
-        </div>
-      </article>
-
-      <article class="card panel pareto-panel" data-panel-id="downtime" data-slot="downtime" draggable="true">
-        <div class="panel-header">
-          <div class="panel-title"><span class="dual">日停机分类 Pareto<small>Daily Downtime Pareto</small></span></div>
-          <div class="panel-tag">分钟 / min / 累计占比 Cumulative</div>
-        </div>
-        <div class="chart-shell">
-          <canvas id="paretoChart" aria-label="Daily downtime Pareto chart"></canvas>
-        </div>
-      </article>
-
-      <article class="card panel month-panel" data-panel-id="month" data-slot="month" draggable="true">
-        <div class="panel-header">
-          <div class="panel-title"><span class="dual">月数据自动统计<small>Monthly Auto Summary</small></span></div>
-          <div class="panel-tag" id="monthTag">---- 月 / Month</div>
-        </div>
-
-        <section class="month-cards" aria-label="Monthly output summary">
-          <div class="month-card"><span>月产量 / Monthly Output</span><strong id="monthOutput">0.0t</strong></div>
-          <div class="month-card"><span>月卷数 / Monthly Rolls</span><strong id="monthRolls">0</strong></div>
-          <div class="month-card"><span>有数据天数 / Days With Data</span><strong id="monthDays">0</strong></div>
-          <div class="month-card"><span>日均产量 / Avg Daily</span><strong id="monthDailyAvg">0.0t</strong></div>
-        </section>
-
-        <section class="quality-grid" aria-label="Monthly quality summary">
-          <div class="quality-item"><strong id="monthGood">0.0%</strong><span>月均正品率 / Good</span></div>
-          <div class="quality-item"><strong id="monthReject">0.0%</strong><span>废品率 / Reject</span></div>
-          <div class="quality-item"><strong id="monthFlakes">0.0%</strong><span>边料率 / Flakes</span></div>
-          <div class="quality-item"><strong id="monthPurging">0.0%</strong><span>机头料率 / Purging</span></div>
-          <div class="quality-item"><strong id="monthSpeed">0</strong><span>均线速 kg/h / Speed</span></div>
-        </section>
-
-        <div class="month-chart-shell">
-          <canvas id="monthDailyChart" aria-label="Monthly daily output chart"></canvas>
-        </div>
-        <section class="month-list" id="monthDowntimeList" aria-label="Monthly downtime categories"></section>
-      </article>
-
-      <article class="card panel vision-panel" data-panel-id="vision" data-slot="vision" draggable="true">
-        <div class="panel-header"><div class="panel-title"><span class="dual">&#35270;&#35273;&#26816;&#27979;<small>Visual Inspection</small></span></div><div class="panel-tag" id="visionDate">&#26410;&#23548;&#20837; / No data</div></div>
-        <div>
-          <div class="vision-summary"><div><strong id="visionTotal">--</strong><span>&#32570;&#38519; / Defects</span></div><div><strong id="visionDensity">--</strong><span>&#32508;&#21512;&#23494;&#24230; / Density</span></div><div><strong id="visionOrders">--</strong><span>&#24037;&#21333; / Orders</span></div></div>
-          <div class="vision-bars" id="visionBars"><span class="vision-empty">&#26410;&#23548;&#20837; / No data</span></div>
-        </div>
-      </article>
-
-      <article class="card panel thickness-panel" data-panel-id="thickness" data-slot="thickness" draggable="true">
-        <div class="panel-header"><div class="panel-title"><span class="dual">&#21402;&#24230;&#36235;&#21183;<small>Thickness Trend</small></span></div><div class="panel-tag" id="thicknessDate">&#26410;&#23548;&#20837; / No data</div></div>
-        <button class="thickness-image-button" id="thicknessImage" type="button" disabled aria-label="Open full thickness trend image"><img id="thicknessThumb" alt="24-hour thickness trend report" hidden><span class="thickness-empty" id="thicknessEmpty">&#26410;&#23548;&#20837; / No data</span></button>
-      </article>
-
-      <article class="card panel shift-panel" data-panel-id="shift" data-slot="shift" draggable="true">
-        <div class="panel-header">
-          <div class="panel-title"><span class="dual">早晚班产量对比<small>Shift Output</small></span></div>
-          <div class="panel-tag" id="shiftRuleText">早班 / Day · 晚班 / Night</div>
-        </div>
-        <div class="chart-shell">
-          <canvas id="shiftChart" aria-label="Shift output chart"></canvas>
-        </div>
-      </article>
-    </section>
+    </div>
   </main>
-
   <div class="thickness-lightbox" id="thicknessLightbox" role="dialog" aria-modal="true" aria-labelledby="thicknessLightboxTitle" aria-hidden="true">
     <h2 class="sr-only" id="thicknessLightboxTitle">Thickness trend report</h2>
     <button class="lightbox-close" id="thicknessClose" type="button" aria-label="&#20851;&#38381;&#21402;&#24230;&#36235;&#21183;&#22270;">&times;</button>
     <img id="thicknessFullImage" alt="24-hour thickness trend report">
   </div>
 
-  <div class="mini-footer" id="dataSourceFooter">PET Sheet MES Dashboard / Daily Input · Monthly Auto Summary</div>
 
   <aside class="import-overlay" id="importOverlay" aria-label="Update dashboard data">
     <section class="import-dialog" role="dialog" aria-modal="true" aria-labelledby="importTitle">
@@ -1912,6 +647,7 @@
   <script src="vendor/pdf.min.js"></script>
   <script src="production-metrics.js"></script>
   <script src="quality-import.js"></script>
+  <script src="tv.js"></script>
   <script>
     const storageKey = "pet-sheet-dashboard-daily-monthly-v4";
     const layoutKey = "pet-sheet-dashboard-panel-layout-v3";
@@ -2015,7 +751,7 @@
     };
 
     let data = loadData();
-    let dataSourceLabel = "手动数据 / Manual";
+    let dataSourceLabel = data.source || "手动数据 / Manual";
     let localOverride = localStorage.getItem(`${storageKey}-local-override`) === "1";
     let syncState = localOverride ? "pending" : "synced";
     let syncOperation = 0;
@@ -2097,6 +833,8 @@
     }
 
     async function loadSyncedData({ force = false } = {}) {
+      if (retryInFlight || importState.confirming) return;
+      if (!force && (el("entryOverlay").classList.contains("open") || el("importOverlay").classList.contains("open"))) return;
       if (!force && Number(localStorage.getItem(remoteHoldKey) || 0) > Date.now()) return;
       if (!force && localOverride) return;
       if (force && localOverride && !confirm("本机有尚未同步的数据。继续将用 GitHub 数据替换本机数据 / Local unsynchronized data will be replaced by GitHub data. Continue?")) return;
@@ -2105,12 +843,18 @@
       try {
         const payload = await fetchSyncedPayload();
         const synced = normalizeSyncedData(payload);
-        if (!synced) return;
+        if (!synced?.dailyRecords.length) throw new Error("No records");
         if (!isCurrentSyncOperation(operationToken)) return;
         const localSyncedAt = Date.parse(data.syncedAt || "");
         const remoteSyncedAt = Date.parse(synced.syncedAt || "");
-        if (!force && localOverride && localSyncedAt && remoteSyncedAt && remoteSyncedAt <= localSyncedAt) return;
+        if (localSyncedAt && (!remoteSyncedAt || remoteSyncedAt < localSyncedAt) && !localOverride) {
+          setSyncState("synced");
+          if (force) alert("云端版本较早，已保留当前数据 / Older cloud version");
+          return;
+        }
         data = { ...data, ...synced };
+        data.cloudSha = payload.cloudSha;
+        if (!force && TV.pinnedDate && getRecord(TV.pinnedDate)) data.selectedDate = TV.pinnedDate;
         dataSourceLabel = payload.source || "文件同步 / File Sync";
         localOverride = false;
         localStorage.setItem(`${storageKey}-local-override`, "0");
@@ -2119,12 +863,14 @@
         render();
       } catch {
         if (!isCurrentSyncOperation(operationToken)) return;
-        dataSourceLabel = "手动数据 / Manual";
-        if (localOverride) setSyncState("pending");
+        setSyncState(localOverride ? "pending" : "offline");
+        render();
+        if (force) alert("拉取失败，已保留本机数据 / Pull failed");
       }
     }
 
     function saveData() {
+      data.source = dataSourceLabel;
       localStorage.setItem(storageKey, JSON.stringify(data));
     }
 
@@ -2208,16 +954,7 @@
     }
 
     function blankRecord(date) {
-      const latest = data.dailyRecords[data.dailyRecords.length - 1] || defaultData.dailyRecords[defaultData.dailyRecords.length - 1];
-      return {
-        ...clone(latest),
-        date,
-        dayRollsKg: [],
-        nightRollsKg: [],
-        progress: 0,
-        orderNo: `PO-${date.replaceAll("-", "").slice(2)}-001`,
-        downtime: { changeover: 0, production: 0, equipment: 0, maintenance: 0 }
-      };
+      return createParsedRecord(date);
     }
 
     function getRecord(date = data.selectedDate) {
@@ -2233,21 +970,18 @@
       return record;
     }
 
-    function allRolls(record) {
-      return [...(record.dayRollsKg || []), ...(record.nightRollsKg || [])];
-    }
-
     function rollStats(record) {
-      const dayKg = (record.dayRollsKg || []).reduce((sum, value) => sum + asNumber(value), 0);
-      const nightKg = (record.nightRollsKg || []).reduce((sum, value) => sum + asNumber(value), 0);
+      const day = PetProductionMetrics.shiftStats(record, "day");
+      const night = PetProductionMetrics.shiftStats(record, "night");
+      const dayKg = day.goodKg, nightKg = night.goodKg;
       const totalKg = dayKg + nightKg;
-      const count = (record.dayRollsKg || []).length + (record.nightRollsKg || []).length;
+      const count = day.count + night.count;
       return {
         dayKg,
         nightKg,
         totalKg,
         count,
-        avg: count ? totalKg / count : 0,
+        avg: totalKg / (day.goodRolls + night.goodRolls || 1),
         tons: totalKg / 1000,
         dayTons: dayKg / 1000,
         nightTons: nightKg / 1000
@@ -2287,6 +1021,7 @@
         downtime: { changeover: 0, production: 0, equipment: 0, maintenance: 0 }
       };
 
+      totals.speedDays = 0;
       records.forEach((record) => {
         const stats = rollStats(record);
         const breakdown = getBreakdown(record);
@@ -2295,7 +1030,10 @@
         totals.rollCount += stats.count;
         totals.dayKg += stats.dayKg;
         totals.nightKg += stats.nightKg;
-        totals.lineSpeedSum += asNumber(record.lineSpeed);
+        if (!record.needsReview && Number.isFinite(record.lineSpeed)) {
+          totals.lineSpeedSum += record.lineSpeed;
+          totals.speedDays++;
+        }
         totals.goodWeighted += breakdown.goodKg;
         totals.scrapWeighted += Math.max(0, outputKg - breakdown.goodKg);
         totals.weightForRate += outputKg;
@@ -2314,7 +1052,7 @@
       totals.dayTons = totals.dayKg / 1000;
       totals.nightTons = totals.nightKg / 1000;
       totals.avgDailyTons = totals.days ? totals.tons / totals.days : 0;
-      totals.avgLineSpeed = totals.days ? totals.lineSpeedSum / totals.days : 0;
+      totals.avgLineSpeed = totals.speedDays ? totals.lineSpeedSum / totals.speedDays : 0;
       totals.avgGoodRate = totals.weightForRate ? totals.goodWeighted / totals.weightForRate * 100 : 0;
       totals.avgScrapRate = totals.weightForRate ? totals.scrapWeighted / totals.weightForRate * 100 : 0;
       totals.rejectRate = totals.breakdown.totalKg ? totals.breakdown.rejectKg / totals.breakdown.totalKg * 100 : 0;
@@ -2325,7 +1063,7 @@
 
     function payloadFromRecords(records, source) {
       const dailyRecords = [...records.values()]
-        .filter((record) => rollStats(record).totalKg >= 1000)
+        .filter(record => getBreakdown(record).totalKg > 0)
         .sort((a, b) => a.date.localeCompare(b.date));
       if (!dailyRecords.length) throw new Error("No valid production records found.");
       return {
@@ -2344,8 +1082,8 @@
         dayRollsKg: [],
         nightRollsKg: [],
         progress: 0,
-        orderNo: `PO-${date.replaceAll("-", "").slice(2)}-001`,
-        customer: "",
+        orderNo: "", customer: "", spec: "", width: "", thickness: "", traction: "",
+        lineSpeed: null, runState: "", batchStatus: "", goodRate: 0, scrapRate: 0,
         material: "15%新料 / 85%回料",
         downtime: { changeover: 0, production: 0, equipment: 0, maintenance: 0 },
         productionBreakdown: { goodKg: 0, rejectKg: 0, flakesKg: 0, purgingKg: 0, lossKg: 0, totalKg: 0 }
@@ -2397,10 +1135,22 @@
         const workbook = await parseXlsxFile(file);
         const month = inferMonthFromName(name);
         const summaryRecords = parseTotalProductionRows(workbook.sheets.get("总产量") || firstNonEmptySheet(workbook), month);
-        const dailyRecords = parseDailyWorksheets(workbook, month);
-        const records = PetProductionMetrics.selectProductionRecords(summaryRecords, dailyRecords);
+        const dailyRecords = parseDailyWorksheets(workbook, month, summaryRecords);
+        const records = new Map([...summaryRecords, ...dailyRecords]);
+        for (const [date, summary] of summaryRecords) {
+          const record = dailyRecords.get(date);
+          if (!record || !summary.shifts) continue;
+          for (const key of ["day","night"]) {
+            const a = summary.shifts[key], b = record.shifts[key];
+            if (a?.goodKg !== b?.goodKg || a?.totalKg !== b?.totalKg) {
+              throw new Error(date + " 班次数据与总表不符 / Check shift totals");
+            }
+          }
+          record.shifts = summary.shifts;
+          applyProductionFormula(record, PetProductionMetrics.sumShifts(record.shifts));
+        }
         const downtimeRows = workbook.sheets.get("每小时产量") || [];
-        if (downtimeRows.length) mergeDowntimeRows(records, downtimeRows, month);
+        if (!dailyRecords.size && downtimeRows.length) mergeDowntimeRows(records, downtimeRows, month);
         return payloadFromRecords(records, `Excel网页上传 / Excel Upload (${name})`);
       }
       throw new Error("Unsupported file type. Please upload .xlsx, .csv or dashboard-data.json.");
@@ -2595,8 +1345,17 @@
           selectedDate: resolution.selectedDate
         };
         if (parsed.production) {
+          const merged = new Map(data.syncedAt || localOverride ? data.dailyRecords.map(r=>[r.date,r]) : []);
+          for (const incoming of parsed.production.dailyRecords) {
+            const stored = merged.get(incoming.date);
+            if (stored && ["day","night"].some(key=>PetProductionMetrics.shiftStats(stored,key).reported &&
+                !PetProductionMetrics.shiftStats(incoming,key).reported)) {
+              throw new Error(incoming.date+" 缺少已报班次 / Cannot replace a reported shift");
+            }
+            merged.set(incoming.date,incoming);
+          }
           patch.production = {
-            dailyRecords: parsed.production.dailyRecords,
+            dailyRecords: [...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)),
             selectedDate: parsed.production.selectedDate
           };
           patch.qualityByDate = {
@@ -2652,7 +1411,7 @@
         date: findColumn(header, ["Date", "日期"]),
         shift: findColumn(header, ["Shift", "班次"]),
         goodKg: findColumn(header, ["成品", "Good"]),
-        rejectKg: findColumn(header, ["不良品", "Reject"]),
+        rejectKg: findColumn(header.map(h => /破碎/.test(h) ? "" : h), ["不良品", "Reject"]),
         flakesKg: findColumn(header, ["边料破碎", "Flakes"]),
         purgingKg: findColumn(header, ["机头料", "换网", "Purging"]),
         lossKg: findColumn(header, ["无形损耗", "Loss"]),
@@ -2670,21 +1429,20 @@
         const shift = parseShiftValue(row[columns.shift]);
         if (!day || !shift) continue;
         const date = `${month}-${String(day).padStart(2, "0")}`;
+        const values = {};
+        for (const key of ["goodKg","rejectKg","badProductKg","flakesKg","purgingKg","lossKg","goodRolls","badRolls"]) {
+          values[key] = numberFrom(row[columns[key]]);
+        }
+        values.totalKg = PetProductionMetrics.breakdownFromParts(values).totalKg;
+        if (!values.totalKg) continue;
+        const total = numberFrom(row[columns.outputKg]);
+        if (total && total !== values.totalKg && total * 1000 !== values.totalKg) throw new Error(date + " 重量不符 / Total mismatch");
         const record = ensureParsedRecord(records, date);
-        const shiftBreakdown = PetProductionMetrics.breakdownFromParts({
-          goodKg: row[columns.goodKg],
-          rejectKg: row[columns.rejectKg],
-          badProductKg: row[columns.badProductKg],
-          flakesKg: row[columns.flakesKg],
-          purgingKg: row[columns.purgingKg],
-          lossKg: row[columns.lossKg],
-          outputKg: row[columns.outputKg]
-        });
-        const combinedBreakdown = addBreakdown(record.productionBreakdown, shiftBreakdown);
-        const rollCount = Math.max(1, Math.round(numberFrom(row[columns.goodRolls]) + numberFrom(row[columns.badRolls])));
-        const rolls = shiftBreakdown.goodKg > 0 ? distributeRolls(shiftBreakdown.goodKg, rollCount) : [];
-        if (shift === "day") record.dayRollsKg = rolls;
-        if (shift === "night") record.nightRollsKg = rolls;
+        record.shifts ||= {};
+        if (record.shifts[shift]) throw new Error(date + " 重复班次 / Duplicate shift");
+        record.shifts[shift] = values;
+        record.downtimeUnverified = true;
+        const combinedBreakdown = PetProductionMetrics.sumShifts(record.shifts);
         applyProductionFormula(record, combinedBreakdown);
         record.progress = clamp(combinedBreakdown.goodKg / (record.targetOutput * 1000) * 100, 0, 100);
         record.orderNo = text(row[columns.poNo]) || record.orderNo;
@@ -2694,7 +1452,7 @@
       return records;
     }
 
-    function parseDailyWorksheets(workbook, fallbackMonth) {
+    function parseDailyWorksheets(workbook, fallbackMonth, summaries = new Map()) {
       const records = new Map();
       for (const [sheetName, rows] of workbook.sheets.entries()) {
         if (!/^\d{1,2}$/.test(String(sheetName).trim())) continue;
@@ -2702,14 +1460,24 @@
         const dateRows = rows
           .map((row, index) => ({ row, index }))
           .filter(({ row }) => row.some((cell) => includes(cell, "Date")) && row.some((cell) => includes(cell, "Shift")));
-        for (const { index } of dateRows) {
-          const parsed = parseDailyBlockRows(rows, index, fallbackMonth, fallbackDay);
-          if (!parsed) continue;
+        const blocks = dateRows.map(({index})=>parseDailyBlockRows(rows,index,fallbackMonth,fallbackDay))
+          .filter(block=>block?.record.productionBreakdown.totalKg);
+        if (blocks.length > 2) throw new Error(sheetName + " 班次过多 / Too many shifts");
+        if (blocks.length === 2 && blocks[0].shift === blocks[1].shift) {
+          const summary = summaries.get(blocks[0].date)?.shifts;
+          if (!summary || summary.day?.goodKg !== blocks[0].values.goodKg || summary.night?.goodKg !== blocks[1].values.goodKg) {
+            throw new Error(blocks[0].date + " 班次重复，请核对 / Duplicate shift labels");
+          }
+          blocks[0].shift = "day";
+          blocks[1].shift = "night";
+        }
+        for (const parsed of blocks) {
           const record = ensureParsedRecord(records, parsed.date);
           const existingBreakdown = record.productionBreakdown;
           Object.assign(record, parsed.record);
-          if (parsed.shift === "day") record.dayRollsKg = parsed.rolls;
-          if (parsed.shift === "night") record.nightRollsKg = parsed.rolls;
+          record.shifts ||= {};
+          record.shifts[parsed.shift] = parsed.values;
+          if (!PetProductionMetrics.validDowntime(parsed.downtime,720)) throw new Error(parsed.date+" 停机时长异常 / Check downtime");
           record.downtime.changeover += parsed.downtime.changeover;
           record.downtime.production += parsed.downtime.production;
           record.downtime.equipment += parsed.downtime.equipment;
@@ -2731,8 +1499,8 @@
       const shift = parseShiftValue(valueAfterLabel(dateRow, "Shift"));
       if (!shift) return null;
       const date = `${fallbackMonth}-${String(fallbackDay).padStart(2, "0")}`;
-      const outputRows = rows.slice(dateRowIndex + 3, dateRowIndex + 13);
-      const statsRows = rows.slice(dateRowIndex + 17, dateRowIndex + 24);
+      const outputRows = rows.slice(dateRowIndex + 3, dateRowIndex + 15);
+      const statsRows = rows.slice(dateRowIndex + 21, dateRowIndex + 26);
       const goodKg = numberAfterLabelInRows(outputRows, "Goods", 8, 13);
       const rejectKg = numberAfterLabelInRows(outputRows, "Reject", 8, 13);
       const badProductKg = numberAfterLabelInRows(outputRows, "Rej Roll", 8, 13);
@@ -2750,9 +1518,8 @@
       const totalKg = productionBreakdown.totalKg;
       const goodsRolls = numberAfterLabel(customerRow, "Goods Roll");
       const rejectRolls = numberAfterLabel(customerRow, "Rej Roll");
-      const rollCount = Math.max(1, Math.round(goodsRolls + rejectRolls));
-      const lineSpeed = numberAfterLabelInRows(outputRows, "Line Speed", 14, 19) || 1400;
-      const spec = valueAfterLabel(poRow, "Type") || "透明片材 / Clear Sheet";
+      const lineSpeed = numberAfterLabelInRows(outputRows, "Line Speed", 14, 19) || null;
+      const spec = valueAfterLabel(poRow, "Type");
       const specSize = sizeFromSpec(spec);
       const record = {
         lineSpeed,
@@ -2761,8 +1528,8 @@
         progress: clamp(goodKg / (28 * 1000) * 100, 0, 100),
         orderNo: valueAfterLabel(poRow, "PO No") || "",
         spec,
-        thickness: specSize.thickness || "0.80 mm",
-        width: specSize.width || "820 mm",
+        thickness: specSize.thickness,
+        width: specSize.width,
         customer: valueAfterLabel(customerRow, "Customer") || "",
         material: "15%新料 / 85%回料",
         productionBreakdown
@@ -2770,12 +1537,12 @@
       return {
         date,
         shift,
-        rolls: goodKg > 0 ? distributeRolls(goodKg, rollCount) : [],
+        values: {goodKg,rejectKg,badProductKg,flakesKg,purgingKg,lossKg,totalKg,goodRolls:goodsRolls,badRolls:rejectRolls},
         downtime: {
           changeover: hoursToMinutes(numberAfterLabelInRows(statsRows, "Change Spec")),
           production: hoursToMinutes(numberAfterLabelInRows(statsRows, "Production Abnormal")),
           equipment: hoursToMinutes(numberAfterLabelInRows(statsRows, "Machinary abnormal") || numberAfterLabelInRows(statsRows, "Machinery abnormal")),
-          maintenance: 0
+          maintenance: hoursToMinutes(numberAfterLabelInRows(statsRows, "Planned Maintenance"))
         },
         record
       };
@@ -2817,6 +1584,7 @@
         if (!lastDay || !parseShiftValue(row[columns.shift])) continue;
         const record = ensureParsedRecord(records, `${month}-${String(lastDay).padStart(2, "0")}`);
         record.downtime.changeover += hoursToMinutes(row[columns.changeover]);
+        record.downtimeUnverified = false;
         record.downtime.production += hoursToMinutes(row[columns.production]);
         record.downtime.equipment += hoursToMinutes(row[columns.equipment]);
         record.downtime.maintenance += hoursToMinutes(row[columns.maintenance]);
@@ -2825,7 +1593,8 @@
 
     function findColumn(header, candidates) {
       for (const candidate of candidates) {
-        const index = header.findIndex((name) => String(name).toLowerCase().includes(String(candidate).toLowerCase()));
+        const compact = s => String(s).replace(/\s+/g,"").toLowerCase();
+        const index = header.findIndex(name => compact(name).includes(compact(candidate)));
         if (index >= 0) return index;
       }
       return -1;
@@ -2852,21 +1621,6 @@
     function normalizeKg(value) {
       if (!value) return 0;
       return value < 200 ? value * 1000 : value;
-    }
-
-    function distributeRolls(totalKg, count) {
-      if (!totalKg || !count) return [];
-      const base = Math.floor(totalKg / count);
-      const rolls = Array.from({ length: count }, (_, index) => base + ((index % 5) - 2));
-      let diff = Math.round(totalKg - rolls.reduce((sum, value) => sum + value, 0));
-      let index = 0;
-      while (diff !== 0 && rolls.length) {
-        const step = diff > 0 ? 1 : -1;
-        rolls[index % rolls.length] += step;
-        diff -= step;
-        index += 1;
-      }
-      return rolls.map((value) => Math.max(1, value));
     }
 
     function hoursToMinutes(value) {
@@ -3094,119 +1848,6 @@
       return number - 1;
     }
 
-    function updateClock() {
-      const now = new Date();
-      el("timeNow").textContent = now.toLocaleTimeString("zh-CN", { hour12: false });
-      el("dateNow").textContent = now.toLocaleDateString("zh-CN", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        weekday: "long"
-      });
-    }
-
-    function updateKpis(record) {
-      const stats = rollStats(record);
-      const breakdown = getBreakdown(record);
-      const totalOutputKg = breakdown.totalKg || stats.totalKg;
-      const goodOutputKg = breakdown.goodKg;
-      const targetPct = record.targetOutput ? goodOutputKg / 1000 / record.targetOutput * 100 : 0;
-      const speedGap = record.speedSet ? (record.lineSpeed - record.speedSet) / record.speedSet * 100 : 0;
-
-      el("outputToday").textContent = (goodOutputKg / 1000).toFixed(1);
-      el("rollSummary").textContent = `${stats.count} 卷 / Good ${fmt.format(Math.round(goodOutputKg))} kg`;
-      el("outputTrend").textContent = `${targetPct.toFixed(1)}% / ${asNumber(record.targetOutput).toFixed(0)}t`;
-      el("lineSpeed").textContent = fmt.format(Math.round(record.lineSpeed));
-      el("speedSetText").textContent = `设定 / Set ${fmt.format(Math.round(record.speedSet))} kg/h`;
-      el("speedTrend").textContent = `${speedGap >= 0 ? "+" : ""}${speedGap.toFixed(1)}%`;
-      el("goodRate").textContent = asNumber(record.goodRate).toFixed(1);
-      el("goodTargetText").textContent = `目标 / Target ${asNumber(record.goodTarget).toFixed(1)}%`;
-      el("goodTrend").textContent = record.goodRate >= record.goodTarget ? "达标 / OK" : "关注 / Check";
-      el("rejectOutput").textContent = fmt.format(Math.round(breakdown.rejectKg));
-      el("rejectTons").textContent = `${(breakdown.rejectKg / 1000).toFixed(1)} t`;
-      el("rejectShare").textContent = shareText(breakdown.rejectKg, totalOutputKg);
-      el("flakesOutput").textContent = fmt.format(Math.round(breakdown.flakesKg));
-      el("flakesTons").textContent = `${(breakdown.flakesKg / 1000).toFixed(1)} t`;
-      el("flakesShare").textContent = shareText(breakdown.flakesKg, totalOutputKg);
-      el("purgingOutput").textContent = fmt.format(Math.round(breakdown.purgingKg));
-      el("purgingTons").textContent = `${(breakdown.purgingKg / 1000).toFixed(1)} t`;
-      el("purgingShare").textContent = shareText(breakdown.purgingKg, totalOutputKg);
-    }
-
-    function updateProductionInfo(record) {
-      const progress = clamp(asNumber(record.progress), 0, 100);
-      const stats = rollStats(record);
-      const dayCount = (record.dayRollsKg || []).length;
-      const nightCount = (record.nightRollsKg || []).length;
-      const dayAvg = dayCount ? stats.dayKg / dayCount : 0;
-      const nightAvg = nightCount ? stats.nightKg / nightCount : 0;
-      const breakdown = getBreakdown(record);
-      const specSize = sizeFromSpec(record.spec);
-      el("selectedDayText").textContent = `${record.date} 日数据 / Daily`;
-      el("selectedMonthText").textContent = `${monthKey(record.date)} 月数据 / Monthly`;
-      el("dataSourceText").textContent = dataSourceLabel;
-      el("dataSourceFooter").textContent = `PET Sheet MES Dashboard / ${dataSourceLabel}`;
-      el("batchStatus").textContent = record.batchStatus;
-      el("lineName").textContent = record.lineName;
-      el("runState").textContent = record.runState;
-      el("orderProgress").style.width = `${progress}%`;
-      el("specNow").textContent = record.spec;
-      el("thicknessNow").textContent = specSize.thickness || record.thickness;
-      el("widthNow").textContent = specSize.width || record.width;
-      el("progressText").textContent = `${Math.round(progress)}%`;
-      el("orderNo").textContent = record.orderNo;
-      el("customerNow").textContent = record.customer;
-      el("materialNow").textContent = record.material;
-      el("tractionNow").textContent = record.traction;
-      el("dayRollSummary").textContent = `${dayCount} 卷 / ${kgText(stats.dayKg)} / Avg ${dayAvg.toFixed(0)} kg`;
-      el("nightRollSummary").textContent = `${nightCount} 卷 / ${kgText(stats.nightKg)} / Avg ${nightAvg.toFixed(0)} kg`;
-      el("dayRollList").innerHTML = [
-        ["Output", stats.dayKg],
-        ["Rolls", dayCount],
-        ["Avg", dayAvg]
-      ].map(([label, value]) => `<span class="roll-chip">${label} ${label === "Rolls" ? fmt.format(value) : kgText(value)}</span>`).join("");
-      el("nightRollList").innerHTML = [
-        ["Output", stats.nightKg],
-        ["Rolls", nightCount],
-        ["Avg", nightAvg]
-      ].map(([label, value]) => `<span class="roll-chip">${label} ${label === "Rolls" ? fmt.format(value) : kgText(value)}</span>`).join("");
-      el("breakdownList").innerHTML = [
-        ["Good", breakdown.goodKg],
-        ["Reject", breakdown.rejectKg],
-        ["Flakes", breakdown.flakesKg],
-        ["Purging", breakdown.purgingKg],
-        ["Loss", breakdown.lossKg]
-      ].map(([label, value]) => `<span class="roll-chip">${label} ${kgText(value)}</span>`).join("");
-      el("shiftRuleText").textContent = "早班 / Day · 晚班 / Night";
-    }
-
-    function updateMonthPanel() {
-      const month = monthlyStats();
-      const maxDowntime = Math.max(1, ...downtimeCategories.map((category) => month.downtime[category.key]));
-      el("monthTag").textContent = `${monthKey(data.selectedDate)} 月 / Month`;
-      el("monthOutput").textContent = `${month.tons.toFixed(1)}t`;
-      el("monthRolls").textContent = fmt.format(month.rollCount);
-      el("monthDays").textContent = fmt.format(month.days);
-      el("monthDailyAvg").textContent = `${month.avgDailyTons.toFixed(1)}t`;
-      el("monthGood").textContent = `${month.avgGoodRate.toFixed(1)}%`;
-      el("monthReject").textContent = `${month.rejectRate.toFixed(1)}%`;
-      el("monthFlakes").textContent = `${month.flakesRate.toFixed(1)}%`;
-      el("monthPurging").textContent = `${month.purgingRate.toFixed(1)}%`;
-      el("monthSpeed").textContent = fmt.format(Math.round(month.avgLineSpeed));
-      drawMonthDaily(month);
-      el("monthDowntimeList").innerHTML = downtimeCategories.map((category) => {
-        const value = month.downtime[category.key];
-        const width = value / maxDowntime * 100;
-        return `
-          <div class="month-row">
-            <span>${category.zh} / ${category.en}</span>
-            <div class="bar-track"><div class="bar-fill" style="width: ${width}%"></div></div>
-            <strong>${fmt.format(Math.round(value))}m</strong>
-          </div>
-        `;
-      }).join("");
-    }
-
     function closeThicknessLightbox() {
       const lightbox = el("thicknessLightbox");
       const shouldRestoreFocus = lightbox.classList.contains("open");
@@ -3220,7 +1861,7 @@
     }
 
     function openThicknessLightbox() {
-      const imageDataUrl = data.thicknessByDate?.[data.selectedDate]?.imageDataUrl;
+      const imageDataUrl = data.thicknessByDate?.[el("thicknessHistory").value || data.selectedDate]?.imageDataUrl;
       if (!imageDataUrl) {
         closeThicknessLightbox();
         return;
@@ -3259,8 +1900,8 @@
 
     function updateQualityPanels() {
       const noDataText = "\u672a\u5bfc\u5165 / No data";
-      const quality = data.qualityByDate?.[data.selectedDate];
-      const thickness = data.thicknessByDate?.[data.selectedDate];
+      const quality = TV.history("vision", data.qualityByDate);
+      const thickness = TV.history("thickness", data.thicknessByDate);
       const defects = Array.isArray(quality?.topDefects) ? quality.topDefects : (quality?.defects || []);
       const rankedDefects = defects
         .map((defect) => ({ ...defect, count: Number(defect?.count) }))
@@ -3274,20 +1915,21 @@
       const hasThicknessImage = Boolean(thickness?.imageDataUrl);
       const lightbox = el("thicknessLightbox");
 
-      el("visionDate").textContent = quality ? data.selectedDate : noDataText;
       el("visionTotal").textContent = Number.isFinite(totalDefects) ? fmt.format(Math.round(totalDefects)) : "--";
-      el("visionDensity").textContent = Number.isFinite(density) ? density.toFixed(3) : "--";
+      el("visionEmpty").hidden = !!quality;
+      el("visionMetrics").hidden = el("visionBars").hidden = !quality;
       el("visionOrders").textContent = Number.isFinite(workOrders) ? fmt.format(Math.round(workOrders)) : "--";
+      el("visionDensity").textContent = Number.isFinite(density) ? density.toFixed(4) : "--";
       el("visionBars").innerHTML = rankedDefects.length ? rankedDefects.map((defect) => `
-        <div class="vision-bar">
-          <span class="vision-bar-label">${safeText(defect.name || "\u7f3a\u9677")}</span>
-          <strong class="vision-bar-value">${fmt.format(Math.round(defect.count))}</strong>
-          <div class="vision-bar-track"><div class="vision-bar-fill" style="width: ${defect.count / highestCount * 100}%"></div></div>
+        <div class="defect">
+          <span title="${safeText(defect.name)}">${safeText(defect.name || "缺陷")}</span>
+          ${TV.bar(defect.count / highestCount * 100,"var(--b)")}
+          <b>${fmt.format(Math.round(defect.count))}</b>
         </div>
-      `).join("") : `<span class="vision-empty">${noDataText}</span>`;
 
-      el("thicknessDate").textContent = hasThicknessImage ? data.selectedDate : noDataText;
-      el("thicknessImage").disabled = !hasThicknessImage;
+      `).join("") : `<span>${noDataText}</span>`;
+      el("thicknessImage").hidden = !hasThicknessImage;
+      el("thicknessLightboxTitle").textContent = "厚度趋势 / Thickness · " + (el("thicknessHistory").value || data.selectedDate);
       el("thicknessThumb").hidden = !hasThicknessImage;
       el("thicknessEmpty").hidden = hasThicknessImage;
       if (hasThicknessImage) {
@@ -3300,221 +1942,12 @@
       }
     }
 
-    function setupCanvas(canvas) {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { ctx, width: rect.width, height: rect.height };
-    }
-
-    function drawGrid(ctx, left, top, width, height, steps) {
-      ctx.strokeStyle = "rgba(142, 174, 181, 0.14)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= steps; i += 1) {
-        const y = top + height * i / steps;
-        ctx.beginPath();
-        ctx.moveTo(left, y);
-        ctx.lineTo(left + width, y);
-        ctx.stroke();
+    function fillForm(date = data.selectedDate) {
+      const record = getRecord(date) || blankRecord(date);
+      for (const key of ["day","night"]) {
+        const s = PetProductionMetrics.shiftStats(record,key);
+        el(key+"RollsInput").placeholder = record.shifts?.[key] ? kgText(s.goodKg)+" · "+s.count+" 卷 / Rolls" : "";
       }
-    }
-
-    function drawMonthDaily(month) {
-      const canvas = el("monthDailyChart");
-      const { ctx, width, height } = setupCanvas(canvas);
-      ctx.clearRect(0, 0, width, height);
-      const pad = { left: 52, right: 18, top: 14, bottom: 36 };
-      const chartW = width - pad.left - pad.right;
-      const chartH = height - pad.top - pad.bottom;
-      const values = month.records.map((record) => {
-        const breakdown = getBreakdown(record);
-        return { day: dayNumber(record.date), value: breakdown.goodKg / 1000 };
-      });
-      const max = Math.max(1, ...values.map((item) => item.value), asNumber(getRecord()?.targetOutput)) * 1.12;
-      const barGap = Math.max(3, Math.min(10, chartW / Math.max(1, values.length) * 0.22));
-      const barW = chartW / Math.max(1, values.length) - barGap;
-
-      drawGrid(ctx, pad.left, pad.top, chartW, chartH, 4);
-      ctx.fillStyle = "rgba(143, 164, 170, 0.92)";
-      ctx.font = "700 14px Microsoft YaHei, Arial";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      for (let i = 0; i <= 4; i += 1) {
-        const value = max * (4 - i) / 4;
-        const y = pad.top + chartH * i / 4;
-        ctx.fillText(value.toFixed(0), pad.left - 10, y);
-      }
-
-      values.forEach((item, index) => {
-        const x = pad.left + index * (chartW / Math.max(1, values.length)) + barGap / 2;
-        const barH = item.value / max * chartH;
-        const y = pad.top + chartH - barH;
-        const grad = ctx.createLinearGradient(0, y, 0, pad.top + chartH);
-        grad.addColorStop(0, "#58d68d");
-        grad.addColorStop(1, "rgba(88, 214, 141, 0.22)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, y, Math.max(4, barW), barH);
-        if (index % Math.ceil(values.length / 8 || 1) === 0) {
-          ctx.fillStyle = "rgba(237, 246, 247, 0.82)";
-          ctx.font = "700 13px Microsoft YaHei, Arial";
-          ctx.textAlign = "center";
-          ctx.fillText(String(item.day), x + barW / 2, pad.top + chartH + 22);
-        }
-      });
-    }
-
-    function drawPareto(record) {
-      const canvas = el("paretoChart");
-      const { ctx, width, height } = setupCanvas(canvas);
-      ctx.clearRect(0, 0, width, height);
-      const compact = width < 460 || height < 190;
-      const pad = compact
-        ? { left: 40, right: 40, top: 16, bottom: 38 }
-        : { left: 58, right: 58, top: 18, bottom: 64 };
-      const chartW = width - pad.left - pad.right;
-      const chartH = height - pad.top - pad.bottom;
-      const values = downtimeCategories
-        .map((category) => ({ ...category, value: asNumber(record.downtime?.[category.key]) }))
-        .sort((a, b) => b.value - a.value);
-      const max = Math.max(1, ...values.map((item) => item.value)) * 1.18;
-      const total = values.reduce((sum, item) => sum + item.value, 0) || 1;
-      const barGap = compact ? 10 : 22;
-      const barW = chartW / values.length - barGap;
-      let cumulative = 0;
-      const points = [];
-
-      drawGrid(ctx, pad.left, pad.top, chartW, chartH, 4);
-      ctx.fillStyle = "rgba(143, 164, 170, 0.92)";
-      ctx.font = `600 ${compact ? 9 : 13}px Microsoft YaHei, Arial`;
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      for (let i = 0; i <= 4; i += 1) {
-        const value = max * (4 - i) / 4;
-        const y = pad.top + chartH * i / 4;
-        ctx.fillText(`${Math.round(value)}`, pad.left - 12, y);
-      }
-
-      values.forEach((item, index) => {
-        const x = pad.left + index * (chartW / values.length) + barGap / 2;
-        const barH = item.value / max * chartH;
-        const y = pad.top + chartH - barH;
-        const grad = ctx.createLinearGradient(0, y, 0, pad.top + chartH);
-        grad.addColorStop(0, "#ffbd45");
-        grad.addColorStop(1, "rgba(255, 189, 69, 0.32)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, y, Math.max(8, barW), barH);
-        ctx.fillStyle = "#edf6f7";
-        ctx.font = `800 ${compact ? 10 : 14}px Microsoft YaHei, Arial`;
-        ctx.textAlign = "center";
-        ctx.fillText(`${Math.round(item.value)}`, x + barW / 2, y - (compact ? 6 : 12));
-
-        ctx.fillStyle = "rgba(237, 246, 247, 0.86)";
-        ctx.font = `700 ${compact ? 8 : 12}px Microsoft YaHei, Arial`;
-        ctx.fillText(item.zh, x + barW / 2, pad.top + chartH + (compact ? 15 : 20));
-        if (!compact) {
-          ctx.fillStyle = "rgba(143, 164, 170, 0.92)";
-          ctx.font = "600 10px Microsoft YaHei, Arial";
-          ctx.fillText(item.en, x + barW / 2, pad.top + chartH + 36);
-        }
-
-        cumulative += item.value;
-        points.push({
-          x: x + barW / 2,
-          y: pad.top + chartH - cumulative / total * chartH
-        });
-      });
-
-      ctx.strokeStyle = "#35d2e6";
-      ctx.lineWidth = compact ? 2 : 3;
-      ctx.beginPath();
-      points.forEach((point, index) => {
-        if (index === 0) ctx.moveTo(point.x, point.y);
-        else ctx.lineTo(point.x, point.y);
-      });
-      ctx.stroke();
-
-      ctx.fillStyle = "#35d2e6";
-      points.forEach((point) => {
-        ctx.beginPath();
-        ctx.arc(point.x, point.y, compact ? 3 : 4.8, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.fillStyle = "rgba(143, 164, 170, 0.92)";
-      ctx.font = `600 ${compact ? 9 : 13}px Microsoft YaHei, Arial`;
-      ctx.textAlign = "left";
-      for (let i = 0; i <= 4; i += 1) {
-        const pct = 100 - i * 25;
-        const y = pad.top + chartH * i / 4;
-        ctx.fillText(`${pct}%`, pad.left + chartW + (compact ? 8 : 16), y);
-      }
-    }
-
-    function drawShift(record) {
-      const canvas = el("shiftChart");
-      const { ctx, width, height } = setupCanvas(canvas);
-      ctx.clearRect(0, 0, width, height);
-      const compact = width < 460 || height < 190;
-      const stats = rollStats(record);
-      const shifts = [
-        { zh: "早班", en: "Day", actual: stats.dayTons, target: asNumber(record.dayTarget) },
-        { zh: "晚班", en: "Night", actual: stats.nightTons, target: asNumber(record.nightTarget) }
-      ];
-      const pad = compact
-        ? { left: 38, right: 16, top: 12, bottom: 30 }
-        : { left: 58, right: 38, top: 18, bottom: 46 };
-      const chartW = width - pad.left - pad.right;
-      const chartH = height - pad.top - pad.bottom;
-      const max = Math.max(26, ...shifts.map((shift) => Math.max(shift.target, shift.actual))) * 1.08;
-
-      drawGrid(ctx, pad.left, pad.top, chartW, chartH, 4);
-      ctx.fillStyle = "rgba(143, 164, 170, 0.92)";
-      ctx.font = `600 ${compact ? 9 : 13}px Microsoft YaHei, Arial`;
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      for (let i = 0; i <= 4; i += 1) {
-        const value = max * (4 - i) / 4;
-        const y = pad.top + chartH * i / 4;
-        ctx.fillText(value.toFixed(0), pad.left - 12, y);
-      }
-
-      shifts.forEach((shift, index) => {
-        const groupW = chartW / shifts.length;
-        const x = pad.left + index * groupW + groupW * (compact ? 0.12 : 0.2);
-        const targetW = groupW * (compact ? 0.28 : 0.25);
-        const actualW = groupW * (compact ? 0.28 : 0.25);
-        const targetH = shift.target / max * chartH;
-        const actualH = shift.actual / max * chartH;
-        const base = pad.top + chartH;
-
-        ctx.fillStyle = "rgba(110, 168, 255, 0.22)";
-        ctx.fillRect(x, base - targetH, targetW, targetH);
-        ctx.fillStyle = "rgba(237, 246, 247, 0.7)";
-        ctx.font = `700 ${compact ? 10 : 13}px Microsoft YaHei, Arial`;
-        ctx.textAlign = "center";
-        if (!compact) ctx.fillText("目标 / Target", x + targetW / 2, base - targetH - 10);
-
-        const ax = x + targetW + (compact ? 8 : 18);
-        const grad = ctx.createLinearGradient(0, base - actualH, 0, base);
-        grad.addColorStop(0, index === 0 ? "#58d68d" : "#35d2e6");
-        grad.addColorStop(1, "rgba(53, 210, 230, 0.2)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(ax, base - actualH, actualW, actualH);
-        ctx.fillStyle = "#edf6f7";
-        ctx.font = `900 ${compact ? 13 : 18}px Microsoft YaHei, Arial`;
-        ctx.fillText(`${shift.actual.toFixed(1)}t`, ax + actualW / 2, base - actualH - (compact ? 7 : 14));
-
-        ctx.fillStyle = "rgba(237, 246, 247, 0.86)";
-        ctx.font = `800 ${compact ? 11 : 16}px Microsoft YaHei, Arial`;
-        ctx.fillText(`${shift.zh} / ${shift.en}`, x + groupW * 0.28, base + (compact ? 18 : 24));
-      });
-    }
-
-    function fillForm() {
-      const record = ensureRecord(data.selectedDate);
       el("recordDateInput").value = record.date;
       el("targetOutputInput").value = record.targetOutput;
       el("dayRollsInput").value = (record.dayRollsKg || []).join("\n");
@@ -3553,8 +1986,7 @@
     function readForm() {
       beginSyncOperation();
       const date = el("recordDateInput").value || data.selectedDate;
-      data.selectedDate = date;
-      const record = ensureRecord(date);
+      const record = clone(getRecord(date) || blankRecord(date));
       const formSpec = el("specInput").value.trim();
       const formSpecSize = sizeFromSpec(formSpec);
       Object.assign(record, {
@@ -3588,7 +2020,19 @@
           maintenance: asNumber(el("downtimeMaintenanceInput").value, 0)
         }
       });
-      const goodKg = asNumber(el("goodKgInput").value, 0);
+      for (const key of ["day","night"]) {
+        if (record[key+"RollsKg"].length && record.shifts) delete record.shifts[key];
+      }
+      const stats = rollStats(record);
+      const goodKg = stats.totalKg || asNumber(el("goodKgInput").value, 0);
+      if (!PetProductionMetrics.validDowntime(record.downtime)) {
+        alert("停机时长异常 / Check downtime");
+        return false;
+      }
+      delete record.downtimeUnverified;
+      record.needsReview = !record.spec || !el("lineSpeedInput").value;
+      data.selectedDate = date;
+      data.dailyRecords = data.dailyRecords.filter(item=>item.date!==date).concat(record);
       const rejectKg = asNumber(el("rejectKgInput").value, 0);
       const flakesKg = asNumber(el("flakesKgInput").value, 0);
       const purgingKg = asNumber(el("purgingKgInput").value, 0);
@@ -3628,7 +2072,6 @@
           productionBreakdown
         };
       });
-      data.syncedAt = syncedAt;
       return {
         source: dataSourceLabel,
         syncedAt,
@@ -3682,12 +2125,23 @@
       ];
     }
 
+    async function gitBlobSha(text) {
+      const encoder = new TextEncoder();
+      const size = encoder.encode(text).length;
+      const bytes = encoder.encode("blob " + size + "\0" + text);
+      const hash = await crypto.subtle.digest("SHA-1",bytes);
+      return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+    }
+
     async function fetchSyncedPayload() {
       let lastError = null;
       for (const url of syncedDataUrls()) {
         try {
           const response = await fetch(url, { cache: "no-store" });
-          if (response.ok) return response.json();
+          if (response.ok) {
+            const raw = await response.text();
+            return {...JSON.parse(raw), cloudSha: await gitBlobSha(raw)};
+          }
           lastError = new Error(`Data file read failed: ${response.status}`);
         } catch (error) {
           lastError = error;
@@ -3749,7 +2203,8 @@
       if (current.ok) {
         const body = await current.json();
         sha = body.sha || "";
-      } else if (current.status !== 404) {
+        if (!sha || sha !== data.cloudSha) throw new Error("云端已更新，请先下载本机备份，再拉取重核 / Cloud changed; back up and pull first");
+      } else if (current.status !== 404 || data.cloudSha) {
         throw new Error(githubStatusMessage(current.status));
       }
       const content = `${JSON.stringify(payload, null, 2)}\n`;
@@ -3766,7 +2221,8 @@
       if (!response.ok) {
         throw new Error(githubStatusMessage(response.status));
       }
-      return true;
+      const saved = await response.json();
+      return saved.content.sha;
     }
 
     function githubStatusMessage(status) {
@@ -3777,7 +2233,13 @@
     }
 
     async function publishCurrentData() {
-      await publishRemotePayload(dashboardPayload());
+      const token = syncOperation;
+      const payload = dashboardPayload();
+      const sha = await publishRemotePayload(payload);
+      if (isCurrentSyncOperation(token)) {
+        data.cloudSha = sha;
+        data.syncedAt = payload.syncedAt;
+      }
     }
 
     function applyPublishedState(operationToken) {
@@ -3894,7 +2356,7 @@
       const priorHeight = panel.style.height;
       panel.style.width = "100%";
       panel.style.height = "100%";
-      const rect = panel.getBoundingClientRect();
+      const rect = {width:panel.offsetWidth,height:panel.offsetHeight};
       panel.style.width = priorWidth;
       panel.style.height = priorHeight;
       return { width: rect.width, height: rect.height };
@@ -3917,10 +2379,11 @@
     }
 
     function savePanelSizes() {
+      if (TV.narrow()) return;
       const measurements = [];
       document.querySelectorAll(".main-grid [data-panel-id]").forEach((panel) => {
         const slot = getPanelSlotSize(panel);
-        const rect = panel.getBoundingClientRect();
+        const rect = {width:panel.offsetWidth,height:panel.offsetHeight};
         measurements.push({ id: panel.dataset.panelId, width: rect.width, height: rect.height, slot });
       });
       panelSizePersistence.save(measurements);
@@ -3979,10 +2442,6 @@
         resizeTimer = window.setTimeout(() => {
           if (pendingPanelSizeChange) savePanelSizes();
           pendingPanelSizeChange = false;
-          const record = ensureRecord(data.selectedDate);
-          drawPareto(record);
-          drawShift(record);
-          drawMonthDaily(monthlyStats());
         }, 120);
       });
       document.querySelectorAll(".card").forEach((card) => {
@@ -3992,13 +2451,8 @@
 
     function render() {
       const record = ensureRecord(data.selectedDate);
-      updateClock();
-      updateKpis(record);
-      updateProductionInfo(record);
-      updateMonthPanel();
+      TV.render(record);
       updateQualityPanels();
-      drawPareto(record);
-      drawShift(record);
     }
 
     el("entryToggle").addEventListener("click", () => {
@@ -4016,12 +2470,10 @@
       if (event.target === el("entryOverlay")) el("entryOverlay").classList.remove("open");
     });
     el("recordDateInput").addEventListener("change", () => {
-      data.selectedDate = el("recordDateInput").value || data.selectedDate;
-      fillForm();
-      render();
+      fillForm(el("recordDateInput").value || data.selectedDate);
     });
     el("applyData").addEventListener("click", () => {
-      readForm();
+      if (readForm() === false) return;
       el("entryOverlay").classList.remove("open");
     });
     el("resetData").addEventListener("click", () => {
@@ -4085,13 +2537,14 @@
       render();
     });
 
+    TV.init();
     applyPanelLayout();
     setupPanelDrag();
     setupPanelResizeObserver();
     setSyncState(syncState);
     render();
     loadSyncedData();
-    setInterval(updateClock, 1000);
+    setInterval(TV.clock, 1000);
     setInterval(() => loadSyncedData(), 60000);
     window.addEventListener("resize", render);
   </script>
