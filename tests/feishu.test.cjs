@@ -1,6 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { review, productionDate } = require("../scripts/review-feishu.cjs");
+const { review, productionDate, checkBase } = require("../scripts/review-feishu.cjs");
+
+test("an outdated or missing base cannot be published", () => {
+  assert.throws(() => checkBase("old","new"), /changed/);
+  assert.throws(() => checkBase("",""), /changed/);
+  assert.doesNotThrow(() => checkBase("current","current"));
+});
 
 const date = "2026-01-31";
 const base = { dailyRecords: [{ date: "2025-12-30" }], qualityByDate: { old: {} }, thicknessByDate: { old: {} } };

@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
+const { execFileSync } = require("node:child_process");
 const { shiftStats, sumShifts, validDowntime } = require("../production-metrics.js");
 
 const fields = ["goodKg","rejectKg","badProductKg","flakesKg","purgingKg","lossKg","totalKg","goodRolls","badRolls"];
@@ -108,15 +109,25 @@ function review(base, input) {
   return {payload, warnings, changes};
 }
 
+function checkBase(expected, current) {
+  check(expected && expected === current, "Dashboard changed; refresh and review again");
+}
+
+// Never replace the reviewed base. Only create a private candidate from that exact version.
 if (require.main === module) {
   const [basePath, inputPath, outputPath] = process.argv.slice(2);
   check(basePath && inputPath, "Usage: node scripts/review-feishu.cjs dashboard-data.json private-input.json [private-output.json]");
-  const result = review(JSON.parse(fs.readFileSync(basePath)), JSON.parse(fs.readFileSync(inputPath)));
+  const input = JSON.parse(fs.readFileSync(inputPath));
+  const blob = execFileSync("git", ["hash-object", "--", basePath], {encoding:"utf8"}).trim();
+  if (outputPath || input.baseSha) checkBase(input.baseSha, blob);
+  const result = review(JSON.parse(fs.readFileSync(basePath)), input);
   console.log(JSON.stringify({changes:result.changes,warnings:result.warnings,selectedDate:result.payload.selectedDate}));
   if (outputPath && result.changes.length) {
+    checkBase(blob, execFileSync("git", ["rev-parse", "origin/main:dashboard-data.json"], {encoding:"utf8"}).trim());
+    check(!result.changes.some(date => result.payload.dailyRecords.find(r=>r.date===date).needsReview), "Missing spec or speed");
     const relative = path.relative(path.resolve(__dirname,".."),path.resolve(outputPath));
     check(relative.startsWith(".."+path.sep) || path.isAbsolute(relative), "Use a private output outside the repository");
     fs.writeFileSync(outputPath,JSON.stringify(result.payload,null,2)+"\n",{flag:"wx",mode:0o600});
   }
 }
-module.exports = { review, productionDate };
+module.exports = { review, productionDate, checkBase };
