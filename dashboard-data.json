@@ -1,6 +1,6 @@
 {
-  "source": "Excel网页上传 / Excel Upload (December 2026 (11).xlsx)",
-  "syncedAt": "2026-12-16T00:05:15.272Z",
+  "source": "飞书日报 / Feishu",
+  "syncedAt": "2026-12-16T01:15:30.693Z",
   "selectedDate": "2026-12-15",
   "dailyRecords": [
     {
@@ -277,29 +277,14 @@
     },
     {
       "date": "2026-12-05",
-      "dayRollsKg": [
-        1200,
-        1201,
-        1202,
-        1202,
-        1203,
-        1199,
-        1200,
-        1201,
-        1202,
-        1203,
-        1199,
-        1200,
-        1201,
-        1202
-      ],
+      "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
-      "goodRate": 90.8,
+      "goodRate": 90.80927432839148,
       "goodTarget": 88,
-      "scrapRate": 9.2,
+      "scrapRate": 9.190725671608517,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
@@ -327,7 +312,44 @@
         "purgingKg": 0,
         "lossKg": 330,
         "totalKg": 35884
-      }
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 15771,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 1833,
+          "purgingKg": 0,
+          "lossKg": 150,
+          "totalKg": 17754,
+          "goodRolls": 13,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        },
+        "night": {
+          "goodKg": 16815,
+          "rejectKg": 140,
+          "badProductKg": 0,
+          "flakesKg": 995,
+          "purgingKg": 0,
+          "lossKg": 180,
+          "totalKg": 18130,
+          "goodRolls": 14,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
+      },
+      "needsReview": false
     },
     {
       "date": "2026-12-06",
@@ -659,73 +681,14 @@
     },
     {
       "date": "2026-12-10",
-      "dayRollsKg": [
-        607,
-        608,
-        609,
-        610,
-        611,
-        607,
-        608,
-        609,
-        610,
-        611,
-        606,
-        607,
-        608,
-        609,
-        610,
-        606,
-        607,
-        608,
-        609,
-        610,
-        606,
-        607,
-        608,
-        609,
-        610,
-        606,
-        607
-      ],
-      "nightRollsKg": [
-        531,
-        532,
-        533,
-        534,
-        535,
-        531,
-        532,
-        533,
-        534,
-        535,
-        531,
-        532,
-        533,
-        534,
-        535,
-        531,
-        532,
-        533,
-        534,
-        535,
-        531,
-        532,
-        532,
-        533,
-        534,
-        530,
-        531,
-        532,
-        533,
-        534
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1660,
       "speedSet": 1500,
-      "goodRate": 91.6,
+      "goodRate": 88.04031841769229,
       "goodTarget": 88,
-      "scrapRate": 8.4,
+      "scrapRate": 11.959681582307713,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
@@ -748,65 +711,60 @@
       },
       "productionBreakdown": {
         "goodKg": 32405,
-        "rejectKg": 1076,
+        "rejectKg": 2490,
         "flakesKg": 1562,
         "purgingKg": 0,
         "lossKg": 350,
-        "totalKg": 35393
-      }
+        "totalKg": 36807
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 16423,
+          "rejectKg": 602,
+          "badProductKg": 0,
+          "flakesKg": 812,
+          "purgingKg": 0,
+          "lossKg": 180,
+          "totalKg": 18017,
+          "goodRolls": 27,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 30,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        },
+        "night": {
+          "goodKg": 15982,
+          "rejectKg": 474,
+          "badProductKg": 1414,
+          "flakesKg": 750,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 18790,
+          "goodRolls": 26,
+          "badRolls": 4,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
+      },
+      "needsReview": false
     },
     {
       "date": "2026-12-11",
-      "dayRollsKg": [
-        834,
-        835,
-        836,
-        836,
-        837,
-        833,
-        834,
-        835,
-        836,
-        837,
-        833,
-        834,
-        835,
-        836,
-        837,
-        833,
-        834,
-        835,
-        836,
-        837
-      ],
-      "nightRollsKg": [
-        837,
-        838,
-        839,
-        840,
-        840,
-        836,
-        837,
-        838,
-        839,
-        840,
-        836,
-        837,
-        838,
-        839,
-        840,
-        836,
-        837,
-        838,
-        839,
-        840
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1650,
       "speedSet": 1500,
-      "goodRate": 94.1,
+      "goodRate": 94.0771349862259,
       "goodTarget": 88,
-      "scrapRate": 5.9,
+      "scrapRate": 5.922865013774104,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
@@ -825,7 +783,7 @@
         "changeover": 60,
         "production": 0,
         "equipment": 0,
-        "maintenance": 36600
+        "maintenance": 0
       },
       "productionBreakdown": {
         "goodKg": 33467,
@@ -834,7 +792,44 @@
         "purgingKg": 0,
         "lossKg": 330,
         "totalKg": 35574
-      }
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 16703,
+          "rejectKg": 45,
+          "badProductKg": 0,
+          "flakesKg": 676,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 17594,
+          "goodRolls": 20,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        },
+        "night": {
+          "goodKg": 16764,
+          "rejectKg": 255,
+          "badProductKg": 0,
+          "flakesKg": 801,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 17980,
+          "goodRolls": 20,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 60,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
+      },
+      "needsReview": false
     },
     {
       "date": "2026-12-12",
@@ -1137,36 +1132,14 @@
     },
     {
       "date": "2026-12-15",
-      "dayRollsKg": [
-        731,
-        732,
-        732,
-        733,
-        734,
-        730,
-        731,
-        732,
-        733,
-        734,
-        730,
-        731,
-        732,
-        733,
-        734,
-        730,
-        731,
-        732,
-        733,
-        734,
-        730
-      ],
+      "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1600,
       "speedSet": 1500,
-      "goodRate": 93.8,
+      "goodRate": 93.84610995406693,
       "goodTarget": 88,
-      "scrapRate": 6.2,
+      "scrapRate": 6.1538900459330685,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
@@ -1194,7 +1167,44 @@
         "purgingKg": 360,
         "lossKg": 320,
         "totalKg": 35051
-      }
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 17522,
+          "rejectKg": 332,
+          "badProductKg": 0,
+          "flakesKg": 0,
+          "purgingKg": 360,
+          "lossKg": 160,
+          "totalKg": 18374,
+          "goodRolls": 24,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        },
+        "night": {
+          "goodKg": 15372,
+          "rejectKg": 278,
+          "badProductKg": 0,
+          "flakesKg": 867,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 16677,
+          "goodRolls": 21,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 60,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
+      },
+      "needsReview": false
     }
   ],
   "qualityByDate": {
