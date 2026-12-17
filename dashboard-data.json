@@ -1,7 +1,7 @@
 {
   "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-17T01:09:52.428Z",
-  "selectedDate": "2026-12-16",
+  "syncedAt": "2026-12-17T14:12:03.689Z",
+  "selectedDate": "2026-12-17",
   "dailyRecords": [
     {
       "date": "2026-12-01",
@@ -1205,6 +1205,62 @@
       "progress": 100,
       "spec": "RS0001 730.0MM*0.650MM/RS0001 730.0MM*0.500MM",
       "lineSpeed": 1600,
+      "needsReview": false
+    },
+    {
+      "date": "2026-12-17",
+      "shifts": {
+        "day": {
+          "goodKg": 12178,
+          "rejectKg": 410,
+          "badProductKg": 0,
+          "flakesKg": 785,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 13543,
+          "goodRolls": 11,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 240,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        },
+        "night": null
+      },
+      "downtime": {
+        "changeover": 0,
+        "production": 240,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 12178,
+        "rejectKg": 410,
+        "flakesKg": 785,
+        "purgingKg": 0,
+        "lossKg": 170,
+        "totalKg": 13543
+      },
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "goodRate": 89.92099239459499,
+      "scrapRate": 10.079007605405007,
+      "targetOutput": 28,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "customer": "",
+      "orderNo": "",
+      "traction": "",
+      "lineName": "PET-A01",
+      "runState": "",
+      "batchStatus": "",
+      "width": "",
+      "thickness": "",
+      "progress": 43.49285714285714,
+      "spec": "RS0001 730.0MM*0.500MM/RS001 1193.8MM*0.457MM",
+      "lineSpeed": 1550,
       "needsReview": false
     }
   ],
