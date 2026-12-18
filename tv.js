@@ -25,7 +25,6 @@ const TV = (() => {
   const timeZone = "Asia/Kuala_Lumpur";
   const narrow = () => matchMedia("(max-width:1099px), (max-aspect-ratio:6/5)").matches;
   let viewingDate = "";
-  let pinnedDate = "";
 
   function fit() {
     const tv = el("tv");
@@ -43,34 +42,42 @@ const TV = (() => {
     el("now").textContent = new Date().toLocaleTimeString("en-GB", { timeZone });
   }
 
-  function selectDate(date) {
-    if (!getRecord(date)) return;
-    pinnedDate = date === data.dailyRecords.at(-1).date ? "" : date;
-    data.selectedDate = date;
-    render();
-  }
-
-  function header(record) {
-    const dates = data.dailyRecords.map(r => r.date).sort().reverse();
-    el("productionDay").replaceChildren(...dates.map(d => new Option(d, d, false, d === record.date)));
-    el("days").replaceChildren(...dates.slice(0,2).reverse().map(date => {
-      const button = document.createElement("button");
-      button.textContent = date.slice(5).replace("-", " / ");
-      button.title = date;
-      button.classList.toggle("active", date === record.date);
-      button.onclick = () => selectDate(date);
-      return button;
-    }));
-    const line = (record.lineName || "PET-A01").split("/")[0].trim();
+  function header(view, record) {
+    const picker = el("productionDay");
+    const {dates,qualityDates,date} = view;
+    const signature = dates.length || qualityDates.length ? dates.join(",")+"|"+qualityDates.join(",") : date;
+    if (picker.dataset.dates !== signature) {
+      picker.dataset.dates = signature;
+      picker.replaceChildren();
+      for (const [label,options] of [["生产日报 / Production",dates],["仅质量报表 / Quality only",qualityDates]]) {
+        if (!options.length) continue;
+        const group = document.createElement("optgroup");
+        group.label = label;
+        group.append(...options.map(d => new Option(d,d)));
+        picker.append(group);
+      }
+      if (!picker.length) picker.add(new Option("暂无报表 / No data",date));
+    }
+    if (picker.value !== date) picker.value = date;
+    const available = [...dates,...qualityDates].sort();
+    const index = available.indexOf(date);
+    for (const [id,offset] of [["prevDay",-1],["nextDay",1]]) {
+      const target = available[index+offset];
+      el(id).disabled = !target;
+      el(id).onclick = () => selectDate(target);
+    }
+    el("latestDay").setAttribute("aria-pressed",String(!view.pinned));
+    const line = (record?.lineName || "PET-A01").split("/")[0].trim();
     el("line").textContent = line;
-    el("line").title = [record.lineName,record.runState,record.batchStatus].filter(Boolean).join(" · ");
-    const day = shift(record,"day"), night = shift(record,"night");
+    el("line").title = [record?.lineName,record?.runState,record?.batchStatus].filter(Boolean).join(" · ");
+    const day = shift(record || {},"day"), night = shift(record || {},"night");
     const complete = day.reported && night.reported;
-    const mismatch = record.productionBreakdown && day.goodKg + night.goodKg !== record.productionBreakdown.goodKg;
-    el("reported").textContent = mismatch || record.needsReview ? "待核对 / Review" : complete ? "早晚班已报 · Complete" :
+    const mismatch = record?.productionBreakdown && day.goodKg + night.goodKg !== record.productionBreakdown.goodKg;
+    el("reported").textContent = !view.record ? "无生产日报 / No production report" :
+      mismatch || record.needsReview ? "待核对 / Review" : complete ? "早晚班已报 · Complete" :
       day.reported ? "早班已报 · 晚班待报 / Night pending" :
       night.reported ? "早班待报 / Day pending" : "待报 / Pending";
-    el("reported").classList.toggle("pending-state", !complete || !!mismatch || !!record.needsReview);
+    el("reported").classList.toggle("pending-state", !complete || !!mismatch || !!record?.needsReview);
     const stamp = Date.parse(data.syncedAt);
     const source = /Feishu|飞书/i.test(dataSourceLabel) ? "飞书 / Feishu" :
       /Excel|CSV/i.test(dataSourceLabel) ? "报表 / File" : /Manual/.test(dataSourceLabel) ? "手动 / Manual" : "云端 / Cloud";
@@ -79,8 +86,8 @@ const TV = (() => {
       timeZone, day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"
     }) : "");
     el("source").title = dataSourceLabel;
-    if (viewingDate !== record.date) {
-      viewingDate = record.date;
+    if (viewingDate !== date) {
+      viewingDate = date;
       for (const id of ["visionHistory","thicknessHistory"]) el(id).replaceChildren();
       closeThicknessLightbox();
     }
@@ -175,10 +182,11 @@ const TV = (() => {
       const d=i+1, record=byDay.get(d);
       const kg = record ? getBreakdown(record).goodKg : 0;
       const caption = record ? record.date+" · "+kgText(kg) : d+" · No report";
-      const state = record && (!shift(record,"day").reported || !shift(record,"night").reported) ? "partial" :
-        record?.date === data.selectedDate ? "selected" : "";
+      const active = record?.date === viewDate;
+      const partial = record && (!shift(record,"day").reported || !shift(record,"night").reported);
       const show = end <= 14 || d === 1 || (d%3===0 && end-d>1) || d===end;
-      return '<div class="'+state+'" title="'+safeText(caption)+'"><span>'+(show?d:"")+'</span><u style="height:'+kg/(10*max)+'%"></u></div>';
+      const choose = record ? '<button type="button" data-day="'+safeText(record.date)+'" aria-label="'+safeText(caption)+'" aria-pressed="'+active+'"></button>' : "";
+      return '<div class="'+(partial?"partial ":"")+(active?"selected":"")+'" title="'+safeText(caption)+'">'+choose+'<span>'+(show?d:"")+'</span><u style="height:'+kg/(10*max)+'%"></u></div>';
     }).join("");
     return '<div class="bars">'+grid+bars+'</div>';
   }
@@ -205,12 +213,12 @@ const TV = (() => {
 
   function history(id, reports) {
     const select=el(id+"History");
-    const dates = Object.keys(reports || {}).filter(d=>d!==data.selectedDate && reports[d]).sort().reverse();
+    const dates = Object.keys(reports || {}).filter(d=>d!==viewDate && reports[d]).sort().reverse();
     const prior = select.value;
-    select.replaceChildren(new Option("当日 · "+data.selectedDate.slice(5),""),
+    select.replaceChildren(new Option("当日 · "+viewDate.slice(5),""),
       ...dates.map(d=>new Option("历史 · "+d,d,false,d===prior)));
     select.classList.toggle("history",!!select.value);
-    const active = select.value || data.selectedDate;
+    const active = select.value || viewDate;
     const empty = el(id+"Empty");
     empty.innerHTML = icon("circle-dashed")+"<span>当日未导入 / No report</span>";
     if (dates.length) {
@@ -226,6 +234,11 @@ const TV = (() => {
     fit();
     window.addEventListener("resize",fit);
     el("productionDay").onchange = e=>selectDate(e.target.value);
+    el("latestDay").onclick = ()=>selectDate("");
+    el("monthPanel").onclick = e=>{
+      const button = e.target.closest("button[data-day]");
+      if (button) selectDate(button.dataset.day);
+    };
     el("visionHistory").onchange = el("thicknessHistory").onchange = updateQualityPanels;
     el("fullscreen").onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
     document.addEventListener("click",e=>{
@@ -234,16 +247,19 @@ const TV = (() => {
     document.addEventListener("keydown",e=>{ if(e.key==="Escape") el("tools").open=false; });
   }
 
-  function render(record) {
-    const parts = getBreakdown(record);
-    header(record);
+  function render(view) {
+    const record = view.record;
+    header(view,record);
     clock();
+    el("tv").classList.toggle("reports-only",!record);
+    if (!record) return;
+    const parts = getBreakdown(record);
     kpis(record,parts);
     spec(record,parts);
     shifts(record);
     downtime(record);
-    monthly(record,monthlyStats());
+    monthly(record,monthlyStats(view));
   }
 
-  return {init,render,clock,history,narrow,bar,get pinnedDate(){return pinnedDate;}};
+  return {init,render,clock,history,narrow,bar};
 })();

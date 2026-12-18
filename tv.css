@@ -26,8 +26,13 @@ main>header { border-bottom: 1px solid var(--line); margin: 0 -24px; padding: 0 
 .line:before { content: ''; width: 8px; height: 8px; background: var(--g); border-radius: 50%; }
 .nav { gap: 18px; }
 .days { padding: 4px; background: #eff4f8; border-radius: 7px; gap: 5px; border: 1px solid var(--line); border-color: #d5e1e8; }
-.days button { padding: 6px 14px; border-radius: 4px; font-weight: 600; color: var(--m); }
-.days button.active { background: var(--g); color: white; }
+.days button { display: grid; place-items: center; width: 36px; height: 38px; border-radius: 4px; color: var(--g); }
+.days button:disabled { opacity: .3; cursor: default; }
+#nextDay i { transform: rotate(180deg); }
+#productionDay { width: 156px; height: 38px; font-size: 19px; color: var(--ink); cursor: pointer; padding: 3px 9px; }
+#productionDay optgroup { font-size: 15px; }
+#latestDay { border: 1px solid var(--g); color: var(--g); border-radius: 6px; height: 44px; padding: 0 12px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+#latestDay[aria-pressed="true"], #latestDay:hover { background: var(--g); color: white; }
 .nav .key { gap: 9px; }
 .tag { padding: 5px 10px; border-radius: 5px; font-size: 15px; color: #006651; background: #dff6ed; font-weight: 550; }
 .clock { border-left: 1px solid var(--line); padding-left: 22px; text-align: right; }
@@ -103,7 +108,7 @@ article>.key { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 html,body,main { background: #edf3f6; color: var(--ink); }
 html:fullscreen { background: #edf3f6; }
 button:focus-visible { outline: 3px solid var(--b); outline-offset: 3px; }
-.days button:not(.active):hover,.tool:hover { background: #dce8ee; }
+.days button:enabled:hover,.tool:hover { background: #dce8ee; }
 .kpi .flex,.label { color: #374f61; }
 .kpi small,.label small,.pair small,h2 small { font-weight: 500; }
 .rail u { background: color-mix(in srgb,var(--color) 86%,white); }
@@ -158,6 +163,9 @@ summary.tool { cursor: pointer; list-style: none; }
 .bars>div.selected u { background: #006958; }
 .bars>div.partial u { background: #e8a031; }
 .bars>div { min-width: 0; }
+.bars button { position: absolute; inset: 0 0 -23px; width: 100%; z-index: 1; border-radius: 3px; }
+.bars button:hover { background: #0077631a; }
+.bars .selected u { box-shadow: 0 0 0 2px #006958; }
 .bars .grid { pointer-events: none; }
 .pareto { gap: 10px; }
 .pareto .key { margin-bottom: 6px; }
@@ -172,6 +180,12 @@ summary.tool { cursor: pointer; list-style: none; }
 .report img { inset: 0; }
 .panel-button { cursor: pointer; padding: 7px 11px; border-radius: 5px; border: 1px solid var(--line); }
 .import-dialog { overflow: auto; }
+.reports-only { grid-template-rows: 91px minmax(0, 1fr); }
+.reports-only .kpis, .reports-only .card:not(.qa) { display: none; }
+.reports-only .main-grid { grid-template-columns: 1fr 2fr; grid-template-rows: minmax(0,1fr); grid-template-areas: none; }
+.reports-only .qa { grid-area: auto; resize: none; height: auto !important; width: auto !important; justify-content: flex-start; gap: 28px; }
+.reports-only .qa .key { cursor: auto; }
+.reports-only .defect { min-height: 44px; }
 @media (max-width: 1099px), (max-aspect-ratio: 6/5) {
   main { height: auto; width: 100%; display: block; padding: 0 14px 16px; }
   main>header { margin: 0 -14px; padding: 14px; flex-wrap: wrap; }
@@ -186,7 +200,9 @@ summary.tool { cursor: pointer; list-style: none; }
   .card { grid-area: auto; resize: none; height: auto !important; width: 100% !important; max-height: none; gap: 16px; }
   .card .key { flex-wrap: wrap; gap: 5px; }
   .report { min-height: 280px; }
-  .line, .days { display: none; }
+  .reports-only .main-grid { margin-top: 14px; grid-template-columns: 1fr; grid-template-rows: auto; }
+  .reports-only .report { aspect-ratio: 5 / 4; flex: none; }
+  .line { display: none; }
 }
 @media (max-width: 780px) {
   main { padding: 0 9px 12px; }
@@ -204,6 +220,13 @@ summary.tool { cursor: pointer; list-style: none; }
   .kpi .big { font-size: 32px; }
   .kpi .big small, .kpi .flex, .kpi .flex b, .shift small { font-size: 14px; }
   .kpi i, .dates label small { display: none; }
+  .dates { display: grid; grid-template-columns: 1fr auto; }
+  .dates label, #reported { grid-row: 1; }
+  #reported { justify-self: end; grid-column: 1 / -1; font-size: 12px; max-width: calc(100% - 80px); text-align: right; }
+  .dates label { grid-column: 1; font-size: 14px; gap: 4px; }
+  .days { justify-content: space-between; gap: 2px; }
+  #productionDay { width: 100%; min-width: 0; font-size: 16px; padding: 3px; }
+  #latestDay { font-size: 14px; padding: 0 8px; }
   .menu { right: -50px; }
   .key, .flex { flex-wrap: wrap; }
   .import-head h2, .entry-title { white-space: normal; flex-wrap: wrap; }

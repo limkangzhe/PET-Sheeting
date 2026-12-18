@@ -25,6 +25,53 @@ test('blank weights stop at Kg before the next numbered section',()=>{
   }
 });
 
+test('report selection rolls over at 08:00 MYT, including a genuine 31st',()=>{
+  const app=dashboard();
+  assert.equal(app.productionDay(new Date('2026-12-31T07:59:59+08:00')),'2026-12-30');
+  assert.equal(app.productionDay(new Date('2026-12-31T08:00:00+08:00')),'2026-12-31');
+  app.records=[
+    {date:'2026-12-31',shifts:{day:{goodKg:42}},productionBreakdown:{goodKg:42}},
+    {date:'2026-12-29',dayRollsKg:[500]},
+    {date:'2026-12-30',downtime:{maintenance:720}},
+  ];
+  vm.runInContext('data={dailyRecords:records}',app);
+  assert.equal(app.reportView('2026-12-30').date,'2026-12-30');
+  const view=app.reportView('2026-12-31');
+  assert.equal(view.date,'2026-12-31');
+  assert.equal(app.monthlyStats(view).days,3);
+});
+
+test('empty Excel dates are not reports; history pins stay local and do not add production rows',()=>{
+  const app=dashboard();
+  const counter={goodKg:1,rejectKg:2,flakesKg:3,purgingKg:4,lossKg:5,badProductKg:6,totalKg:21,goodRolls:0,badRolls:0};
+  app.payload={selectedDate:'2026-12-31',dailyRecords:[
+    {date:'2026-12-01',dayRollsKg:[500],productionBreakdown:{goodKg:500}},
+    {date:'2026-12-17',nightRollsKg:[600],productionBreakdown:{goodKg:600}},
+    {date:'2026-12-18',productionBreakdown:{totalKg:0}},
+    {date:'2026-12-31',shifts:{day:counter,night:counter},productionBreakdown:{totalKg:42}}
+  ],qualityByDate:{'2026-08-01':{}},thicknessByDate:{'2026-08-01':{}}};
+  const original=JSON.stringify(app.payload);
+  const store=new Map();
+  app.localStorage={setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+  vm.runInContext('data=payload',app);
+  const view=()=>app.reportView('2026-12-31');
+  assert.equal(view().date,'2026-12-17');
+  assert.equal(app.monthlyStats(view()).days,2);
+  assert.equal(app.monthlyStats(view()).totalKg,1100);
+  app.pinDate('2026-12-01');
+  vm.runInContext('data=clone(payload)',app);
+  assert.equal(view().date,'2026-12-01');
+  assert.deepEqual([...store.values()],['2026-12-01']);
+  app.pinDate('2026-08-01');
+  assert.equal(view().date,'2026-08-01');
+  assert.equal(view().record,undefined);
+  assert.equal(view().qualityDates.length,1);
+  app.pinDate('');
+  assert.equal(view().date,'2026-12-17');
+  assert.equal(store.size,0);
+  assert.equal(vm.runInContext('JSON.stringify(data)',app),original);
+});
+
 test('summary keeps both reject columns, ignores crushed material and does not invent rolls',()=>{
   const app=dashboard();
   const values=[['Date','Shift','成品','不良品','边料破碎','机头料','无形损耗','不良品破碎','不合格品 Kg','合格品卷材','不合格品卷材','产量'],

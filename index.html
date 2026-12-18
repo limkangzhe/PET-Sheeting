@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PET Sheet Production Dashboard</title>
-  <link rel="stylesheet" href="tv.css">
+  <link rel="stylesheet" href="tv.css?v=report-days">
   <style>
     .thickness-lightbox {
       position: fixed;
@@ -390,7 +390,12 @@
         <div class="line" id="line"></div></div>
       <div class="nav dates">
         <label for="productionDay"><i aria-hidden="true" style="--ico:url(icons/calendar.svg)"></i>生产日 <small>Production day</small></label>
-        <select id="productionDay"></select><div class="days" id="days"></div>
+        <div class="days">
+          <button id="prevDay" title="上一报表日 / Previous report" aria-label="上一报表日 / Previous report"><i aria-hidden="true" style="--ico:url(icons/chevron-left.svg)"></i></button>
+          <select id="productionDay"></select>
+          <button id="nextDay" title="下一报表日 / Next report" aria-label="下一报表日 / Next report"><i aria-hidden="true" style="--ico:url(icons/chevron-left.svg)"></i></button>
+        </div>
+        <button id="latestDay" title="自动跟随最新生产日 / Follow latest production day">最新 / Latest</button>
         <span class="tag" id="reported"></span>
       </div>
       <div class="nav actions">
@@ -647,9 +652,12 @@
   <script src="vendor/pdf.min.js"></script>
   <script src="production-metrics.js"></script>
   <script src="quality-import.js"></script>
-  <script src="tv.js"></script>
+  <script src="tv.js?v=report-days"></script>
   <script>
     const storageKey = "pet-sheet-dashboard-daily-monthly-v4";
+    const viewKey = storageKey + "-view-date";
+    let pinnedDate = localStorage.getItem(viewKey) || "";
+    let viewDate = "";
     const layoutKey = "pet-sheet-dashboard-panel-layout-v3";
     const panelSizeKey = "pet-sheet-dashboard-panel-sizes-v1";
     const panelSizeVersion = 1;
@@ -854,7 +862,6 @@
         }
         data = { ...data, ...synced };
         data.cloudSha = payload.cloudSha;
-        if (!force && TV.pinnedDate && getRecord(TV.pinnedDate)) data.selectedDate = TV.pinnedDate;
         dataSourceLabel = payload.source || "文件同步 / File Sync";
         localOverride = false;
         localStorage.setItem(`${storageKey}-local-override`, "0");
@@ -957,17 +964,47 @@
       return createParsedRecord(date);
     }
 
-    function getRecord(date = data.selectedDate) {
-      return data.dailyRecords.find((record) => record.date === date);
+    function productionDay(now = new Date()) {
+      // The 08:00 MYT shift boundary is exactly 00:00 UTC.
+      return now.toISOString().slice(0,10);
     }
 
-    function ensureRecord(date = data.selectedDate) {
-      let record = getRecord(date);
-      if (!record) {
-        record = blankRecord(date);
-        data.dailyRecords.push(record);
-      }
-      return record;
+    function isEmptyTemplate(record) {
+      // Older imports read row numbers 1..6 from the next Excel section.
+      const isCounter = s => s && s.goodKg === 1 && s.rejectKg === 2 && s.flakesKg === 3 &&
+        s.purgingKg === 4 && s.lossKg === 5 && s.badProductKg === 6 && s.totalKg === 21 &&
+        s.goodRolls === 0 && s.badRolls === 0;
+      return isCounter(record.shifts?.day) && isCounter(record.shifts?.night) &&
+        !record.dayRollsKg?.length && !record.nightRollsKg?.length &&
+        record.productionBreakdown?.totalKg === 42;
+    }
+
+    function getRecord(date = viewDate) {
+      return data.dailyRecords.find(record => record.date === date && !isEmptyTemplate(record));
+    }
+
+    function reportView(today = productionDay()) {
+      const records = data.dailyRecords.filter(r => r.date <= today && !isEmptyTemplate(r) &&
+        (getBreakdown(r).totalKg > 0 || Object.values(r.downtime || {}).some(v => v > 0)))
+        .sort((a,b) => b.date.localeCompare(a.date));
+      const dates = records.map(r => r.date);
+      const qualityDates = [...new Set([data.qualityByDate, data.thicknessByDate].flatMap(map =>
+        Object.keys(map || {}).filter(d => map[d] && !dates.includes(d))))].sort().reverse();
+      const latest = dates[0] || qualityDates[0] || today;
+      const pinned = dates.includes(pinnedDate) || qualityDates.includes(pinnedDate);
+      const date = pinned ? pinnedDate : latest;
+      return { records, dates, qualityDates, date, pinned, record: records.find(r => r.date === date) };
+    }
+
+    function pinDate(date) {
+      pinnedDate = date;
+      if (date) localStorage.setItem(viewKey, date);
+      else localStorage.removeItem(viewKey);
+    }
+
+    function selectDate(date) {
+      pinDate(date);
+      render();
     }
 
     function rollStats(record) {
@@ -1004,9 +1041,9 @@
       return total > 0 ? `${(numberFrom(value) / total * 100).toFixed(1)}%` : "0.0%";
     }
 
-    function monthlyStats() {
-      const key = monthKey(data.selectedDate);
-      const records = data.dailyRecords.filter((record) => monthKey(record.date) === key).sort((a, b) => a.date.localeCompare(b.date));
+    function monthlyStats(view) {
+      const key = monthKey(view.date);
+      const records = view.records.filter(r => monthKey(r.date) === key).reverse();
       const totals = {
         records,
         totalKg: 0,
@@ -1364,7 +1401,7 @@
           const merged = new Map(data.syncedAt || localOverride ? data.dailyRecords.map(r=>[r.date,r]) : []);
           for (const incoming of parsed.production.dailyRecords) {
             const stored = merged.get(incoming.date);
-            if (stored && ["day","night"].some(key=>(!stored.shifts || PetProductionMetrics.shiftStats(stored,key).reported) &&
+            if (stored && !isEmptyTemplate(stored) && ["day","night"].some(key=>(!stored.shifts || PetProductionMetrics.shiftStats(stored,key).reported) &&
                 !PetProductionMetrics.shiftStats(incoming,key).reported)) {
               throw new Error(incoming.date+" 缺少已报班次 / Cannot replace a reported shift");
             }
@@ -1378,6 +1415,7 @@
           patch.thicknessByDate = mergeReports(parsed.production.thicknessByDate,data.thicknessByDate,patch.thicknessByDate);
         }
         data = PetQualityImport.mergeDashboardSources(data, patch);
+        pinDate(parsed.production ? "" : resolution.selectedDate);
         data.syncedAt = new Date().toISOString();
         dataSourceLabel = parsed.production?.source || "质量数据导入 / Quality Import";
         localOverride = true;
@@ -1881,7 +1919,7 @@
     }
 
     function openThicknessLightbox() {
-      const imageDataUrl = data.thicknessByDate?.[el("thicknessHistory").value || data.selectedDate]?.imageDataUrl;
+      const imageDataUrl = data.thicknessByDate?.[el("thicknessHistory").value || viewDate]?.imageDataUrl;
       if (!imageDataUrl) {
         closeThicknessLightbox();
         return;
@@ -1949,7 +1987,7 @@
 
       `).join("") : `<span>${noDataText}</span>`;
       el("thicknessImage").hidden = !hasThicknessImage;
-      el("thicknessLightboxTitle").textContent = "厚度趋势 / Thickness · " + (el("thicknessHistory").value || data.selectedDate);
+      el("thicknessLightboxTitle").textContent = "厚度趋势 / Thickness · " + (el("thicknessHistory").value || viewDate);
       el("thicknessThumb").hidden = !hasThicknessImage;
       el("thicknessEmpty").hidden = hasThicknessImage;
       if (hasThicknessImage) {
@@ -1962,7 +2000,7 @@
       }
     }
 
-    function fillForm(date = data.selectedDate) {
+    function fillForm(date = viewDate) {
       const record = getRecord(date) || blankRecord(date);
       for (const key of ["day","night"]) {
         const s = PetProductionMetrics.shiftStats(record,key);
@@ -2005,7 +2043,7 @@
 
     function readForm() {
       beginSyncOperation();
-      const date = el("recordDateInput").value || data.selectedDate;
+      const date = el("recordDateInput").value || viewDate;
       const record = clone(getRecord(date) || blankRecord(date));
       const formSpec = el("specInput").value.trim();
       const formSpecSize = sizeFromSpec(formSpec);
@@ -2052,6 +2090,7 @@
       delete record.downtimeUnverified;
       record.needsReview = !record.spec || !el("lineSpeedInput").value;
       data.selectedDate = date;
+      pinDate(date);
       data.dailyRecords = data.dailyRecords.filter(item=>item.date!==date).concat(record);
       const rejectKg = asNumber(el("rejectKgInput").value, 0);
       const flakesKg = asNumber(el("flakesKgInput").value, 0);
@@ -2107,7 +2146,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `dashboard-data-${monthKey(data.selectedDate)}.json`;
+      link.download = `dashboard-data-${monthKey(viewDate)}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -2400,7 +2439,7 @@
     }
 
     function savePanelSizes() {
-      if (TV.narrow()) return;
+      if (TV.narrow() || el("tv").classList.contains("reports-only")) return;
       const measurements = [];
       document.querySelectorAll(".main-grid [data-panel-id]").forEach((panel) => {
         const slot = getPanelSlotSize(panel);
@@ -2415,6 +2454,10 @@
       let dragged = null;
       grid.querySelectorAll("[data-panel-id]").forEach((panel) => {
         panel.addEventListener("dragstart", (event) => {
+          if (el("tv").classList.contains("reports-only")) {
+            event.preventDefault();
+            return;
+          }
           dragged = panel;
           savePanelSizes();
           panel.classList.add("dragging");
@@ -2471,8 +2514,9 @@
     }
 
     function render() {
-      const record = ensureRecord(data.selectedDate);
-      TV.render(record);
+      const view = reportView();
+      viewDate = view.date;
+      TV.render(view);
       updateQualityPanels();
     }
 
@@ -2491,7 +2535,7 @@
       if (event.target === el("entryOverlay")) el("entryOverlay").classList.remove("open");
     });
     el("recordDateInput").addEventListener("change", () => {
-      fillForm(el("recordDateInput").value || data.selectedDate);
+      fillForm(el("recordDateInput").value || viewDate);
     });
     el("applyData").addEventListener("click", () => {
       if (readForm() === false) return;
@@ -2500,6 +2544,7 @@
     el("resetData").addEventListener("click", () => {
       beginSyncOperation();
       data = clone(defaultData);
+      pinDate("");
       localOverride = true;
       localStorage.setItem(`${storageKey}-local-override`, "1");
       setSyncState("pending");
