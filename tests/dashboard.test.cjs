@@ -12,6 +12,19 @@ function dashboard() {
   return ctx;
 }
 
+test('blank weights stop at Kg before the next numbered section',()=>{
+  const app=dashboard();
+  for(const [label,n] of [['Goods',1],['Reject',2],['Rej Roll',6]]){
+    const row=Array(16).fill('');
+    row[9]=label;
+    row[13]='Kg';
+    row[15]=n;
+    assert.equal(app.numberAfterLabelInRows([row],label,8,13),0);
+    row[11]=427;
+    assert.equal(app.numberAfterLabelInRows([row],label,8,13),427);
+  }
+});
+
 test('summary keeps both reject columns, ignores crushed material and does not invent rolls',()=>{
   const app=dashboard();
   const values=[['Date','Shift','成品','不良品','边料破碎','机头料','无形损耗','不良品破碎','不合格品 Kg','合格品卷材','不合格品卷材','产量'],

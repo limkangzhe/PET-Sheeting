@@ -1664,7 +1664,8 @@
         ? exactIndex
         : row.findIndex((cell, cellIndex) => withinRange(cell, cellIndex) && includes(cell, label));
       if (index < 0) return 0;
-      for (let cursor = index + 1; cursor < row.length; cursor += 1) {
+      // Empty weights must not pick up the next section's row number.
+      for (let cursor = index + 1; cursor < row.length && cursor <= endIndex; cursor += 1) {
         const value = numberFrom(row[cursor], NaN);
         if (Number.isFinite(value)) return value;
       }
