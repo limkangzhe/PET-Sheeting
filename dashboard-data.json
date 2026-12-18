@@ -1,41 +1,12 @@
 {
-  "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-17T14:12:03.689Z",
-  "selectedDate": "2026-12-17",
+  "source": "Excel网页上传 / Excel Upload (December 2026 (15).xlsx)",
+  "syncedAt": "2026-12-18T05:18:25.941Z",
+  "selectedDate": "2026-12-31",
   "dailyRecords": [
     {
       "date": "2026-12-01",
-      "dayRollsKg": [
-        1177,
-        1177,
-        1178,
-        1179,
-        1180,
-        1176,
-        1177,
-        1178,
-        1179,
-        1180,
-        1176,
-        1177,
-        1178,
-        1179,
-        1180
-      ],
-      "nightRollsKg": [
-        1228,
-        1229,
-        1230,
-        1231,
-        1232,
-        1228,
-        1229,
-        1230,
-        1231,
-        1232,
-        1227,
-        1228
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
@@ -47,18 +18,18 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 0,
-        "production": 0,
+        "production": 30,
         "equipment": 0,
         "maintenance": 0
       },
@@ -69,42 +40,36 @@
         "purgingKg": 0,
         "lossKg": 310,
         "totalKg": 34770
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 17671,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 853,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 18684,
+          "goodRolls": 15,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 14755,
+          "rejectKg": 218,
+          "badProductKg": 0,
+          "flakesKg": 963,
+          "purgingKg": 0,
+          "lossKg": 150,
+          "totalKg": 16086,
+          "goodRolls": 12,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-02",
-      "dayRollsKg": [
-        1185,
-        1186,
-        1187,
-        1188,
-        1189,
-        1185,
-        1186,
-        1187,
-        1188,
-        1189,
-        1185,
-        1186,
-        1187,
-        1187
-      ],
-      "nightRollsKg": [
-        1203,
-        1204,
-        1205,
-        1206,
-        1207,
-        1203,
-        1204,
-        1205,
-        1206,
-        1207,
-        1203,
-        1204,
-        1204,
-        1205
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1520,
       "speedSet": 1500,
@@ -116,15 +81,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 0,
         "production": 0,
@@ -138,41 +103,36 @@
         "purgingKg": 0,
         "lossKg": 330,
         "totalKg": 36425
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 16615,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 1661,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 18436,
+          "goodRolls": 14,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 16866,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 953,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 17989,
+          "goodRolls": 14,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-03",
-      "dayRollsKg": [
-        1202,
-        1203,
-        1204,
-        1204,
-        1205,
-        1201,
-        1202,
-        1203,
-        1204,
-        1205,
-        1201,
-        1202
-      ],
-      "nightRollsKg": [
-        1190,
-        1191,
-        1192,
-        1193,
-        1194,
-        1190,
-        1191,
-        1192,
-        1193,
-        1194,
-        1190,
-        1190,
-        1191,
-        1192,
-        1193
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1520,
       "speedSet": 1500,
@@ -184,15 +144,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -206,40 +166,36 @@
         "purgingKg": 453,
         "lossKg": 340,
         "totalKg": 35183
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 14436,
+          "rejectKg": 250,
+          "badProductKg": 0,
+          "flakesKg": 933,
+          "purgingKg": 453,
+          "lossKg": 160,
+          "totalKg": 16232,
+          "goodRolls": 12,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 17876,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 895,
+          "purgingKg": 0,
+          "lossKg": 180,
+          "totalKg": 18951,
+          "goodRolls": 15,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-04",
-      "dayRollsKg": [
-        1179,
-        1180,
-        1181,
-        1182,
-        1183,
-        1179,
-        1180,
-        1180,
-        1181,
-        1182,
-        1178,
-        1179,
-        1180
-      ],
-      "nightRollsKg": [
-        1185,
-        1186,
-        1187,
-        1188,
-        1189,
-        1185,
-        1186,
-        1186,
-        1187,
-        1188,
-        1184,
-        1185,
-        1186
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1520,
       "speedSet": 1500,
@@ -251,15 +207,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -268,11 +224,35 @@
       },
       "productionBreakdown": {
         "goodKg": 30766,
-        "rejectKg": 499,
+        "rejectKg": 505,
         "flakesKg": 1830,
         "purgingKg": 763,
         "lossKg": 320,
-        "totalKg": 34178
+        "totalKg": 34184
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 15344,
+          "rejectKg": 427,
+          "badProductKg": 6,
+          "flakesKg": 880,
+          "purgingKg": 400,
+          "lossKg": 160,
+          "totalKg": 17217,
+          "goodRolls": 13,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 15422,
+          "rejectKg": 72,
+          "badProductKg": 0,
+          "flakesKg": 950,
+          "purgingKg": 363,
+          "lossKg": 160,
+          "totalKg": 16967,
+          "goodRolls": 13,
+          "badRolls": 0
+        }
       }
     },
     {
@@ -282,23 +262,23 @@
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
-      "goodRate": 90.80927432839148,
+      "goodRate": 90.8,
       "goodTarget": 88,
-      "scrapRate": 9.190725671608517,
+      "scrapRate": 9.2,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 0,
         "production": 0,
@@ -323,13 +303,7 @@
           "lossKg": 150,
           "totalKg": 17754,
           "goodRolls": 13,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 16815,
@@ -340,48 +314,14 @@
           "lossKg": 180,
           "totalKg": 18130,
           "goodRolls": 14,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-06",
-      "dayRollsKg": [
-        1210,
-        1211,
-        1212,
-        1213,
-        1214,
-        1210,
-        1211,
-        1212,
-        1213,
-        1213,
-        1209
-      ],
-      "nightRollsKg": [
-        1152,
-        1153,
-        1154,
-        1155,
-        1156,
-        1152,
-        1153,
-        1154,
-        1155,
-        1156,
-        1152,
-        1153,
-        1154,
-        1155
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1400,
       "speedSet": 1500,
@@ -393,15 +333,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS0001 1100.0MM*0.320MM",
       "thickness": "0.32 mm",
       "width": "1100 mm",
       "orderNo": "RSZIB26009",
       "customer": "ZIBZA",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 30,
         "production": 0,
@@ -415,42 +355,36 @@
         "purgingKg": 306,
         "lossKg": 310,
         "totalKg": 32395
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 13328,
+          "rejectKg": 577,
+          "badProductKg": 0,
+          "flakesKg": 910,
+          "purgingKg": 306,
+          "lossKg": 150,
+          "totalKg": 15271,
+          "goodRolls": 11,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 16154,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 810,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 17124,
+          "goodRolls": 14,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-07",
-      "dayRollsKg": [
-        1125,
-        1126,
-        1127,
-        1127,
-        1128,
-        1124,
-        1125,
-        1126,
-        1127,
-        1128,
-        1124,
-        1125,
-        1126,
-        1127
-      ],
-      "nightRollsKg": [
-        1128,
-        1129,
-        1130,
-        1131,
-        1132,
-        1128,
-        1129,
-        1130,
-        1131,
-        1132,
-        1128,
-        1129,
-        1129,
-        1130
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1410,
       "speedSet": 1500,
@@ -462,15 +396,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS0001 1100.0MM*0.320MM",
       "thickness": "0.32 mm",
       "width": "1100 mm",
       "orderNo": "RSZIB26009",
       "customer": "ZIBZA",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 0,
         "production": 0,
@@ -484,67 +418,36 @@
         "purgingKg": 0,
         "lossKg": 330,
         "totalKg": 34154
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 15765,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 813,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 16738,
+          "goodRolls": 14,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 15816,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 1430,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 17416,
+          "goodRolls": 14,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-08",
-      "dayRollsKg": [
-        1137,
-        1138,
-        1139,
-        1140,
-        1141,
-        1137,
-        1138,
-        1139,
-        1140,
-        1141,
-        1137,
-        1138,
-        1138,
-        1139
-      ],
-      "nightRollsKg": [
-        378,
-        379,
-        380,
-        381,
-        382,
-        378,
-        379,
-        380,
-        381,
-        382,
-        378,
-        379,
-        380,
-        381,
-        382,
-        378,
-        379,
-        380,
-        381,
-        382,
-        378,
-        379,
-        380,
-        380,
-        381,
-        377,
-        378,
-        379,
-        380,
-        381,
-        377,
-        378,
-        379,
-        380,
-        381,
-        377,
-        378,
-        379,
-        380
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1600,
       "speedSet": 1500,
@@ -556,15 +459,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS0001 1100.0MM*0.320MM/RS8001 666.8MM*0.318MM",
       "thickness": "0.32 / 0.318 mm",
       "width": "1100 / 666.8 mm",
       "orderNo": "RSZIB26009/RSTEG26005",
       "customer": "ZIBZA/TEGUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -578,72 +481,36 @@
         "purgingKg": 314,
         "lossKg": 320,
         "totalKg": 33104
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 15942,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 745,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 16847,
+          "goodRolls": 14,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 14802,
+          "rejectKg": 251,
+          "badProductKg": 0,
+          "flakesKg": 730,
+          "purgingKg": 314,
+          "lossKg": 160,
+          "totalKg": 16257,
+          "goodRolls": 39,
+          "badRolls": 0
+        }
       }
     },
     {
       "date": "2026-12-09",
-      "dayRollsKg": [
-        508,
-        509,
-        510,
-        511,
-        512,
-        508,
-        509,
-        510,
-        511,
-        512,
-        508,
-        509,
-        510,
-        511,
-        512,
-        508,
-        509,
-        510,
-        511,
-        512,
-        508,
-        509,
-        510,
-        510,
-        511
-      ],
-      "nightRollsKg": [
-        495,
-        496,
-        497,
-        498,
-        499,
-        495,
-        496,
-        497,
-        498,
-        499,
-        495,
-        496,
-        497,
-        498,
-        498,
-        494,
-        495,
-        496,
-        497,
-        498,
-        494,
-        495,
-        496,
-        497,
-        498,
-        494,
-        495,
-        496,
-        497,
-        498,
-        494,
-        495,
-        496
-      ],
+      "dayRollsKg": [],
+      "nightRollsKg": [],
       "targetOutput": 28,
       "lineSpeed": 1600,
       "speedSet": 1500,
@@ -655,15 +522,15 @@
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS0001 1100.0MM*0.320MM/RS5001 673.1MM*0.356MM/RS5001 501.6MM*0.356MM/RS8001 595.0MM*0.360MM",
       "thickness": "0.32 / 0.356 / 0.36 mm",
       "width": "1100 / 673.1 / 501.6 / 595 mm",
       "orderNo": "RSZIB26009/RSVPE26004/RSAPX26005",
       "customer": "ZIBZA/VPECA/APXTR",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 30,
         "production": 0,
@@ -677,6 +544,30 @@
         "purgingKg": 0,
         "lossKg": 300,
         "totalKg": 31867
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 12748,
+          "rejectKg": 253,
+          "badProductKg": 0,
+          "flakesKg": 895,
+          "purgingKg": 0,
+          "lossKg": 130,
+          "totalKg": 14026,
+          "goodRolls": 25,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 16379,
+          "rejectKg": 572,
+          "badProductKg": 0,
+          "flakesKg": 720,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 17841,
+          "goodRolls": 33,
+          "badRolls": 0
+        }
       }
     },
     {
@@ -686,23 +577,23 @@
       "targetOutput": 28,
       "lineSpeed": 1660,
       "speedSet": 1500,
-      "goodRate": 88.04031841769229,
+      "goodRate": 88,
       "goodTarget": 88,
-      "scrapRate": 11.959681582307713,
+      "scrapRate": 12,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS8001 720.0MM*0.425MM/RS8001 666.8MM*0.318MM/RS8001 725.0MM*0.390MM",
       "thickness": "0.425 / 0.318 / 0.39 mm",
       "width": "720 / 666.8 / 725 mm",
       "orderNo": "RSGDP26008/RSTEG26005/RSAPX26005",
       "customer": "APXTR/TEGUS/GDPAU",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 30,
         "production": 0,
@@ -727,13 +618,7 @@
           "lossKg": 180,
           "totalKg": 18017,
           "goodRolls": 27,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 30,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 15982,
@@ -744,16 +629,9 @@
           "lossKg": 170,
           "totalKg": 18790,
           "goodRolls": 26,
-          "badRolls": 4,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 4
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-11",
@@ -762,23 +640,23 @@
       "targetOutput": 28,
       "lineSpeed": 1650,
       "speedSet": 1500,
-      "goodRate": 94.0771349862259,
+      "goodRate": 94.1,
       "goodTarget": 88,
-      "scrapRate": 5.922865013774104,
+      "scrapRate": 5.9,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS8001 725.0MM*0.450MM/RS8001 750.0MM*0.550MM/RS8001 750.0MM*0.520MM",
       "thickness": "0.45 / 0.55 / 0.52 mm",
       "width": "725 / 750 mm",
       "orderNo": "RSAPX26005",
       "customer": "APXTR",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -803,13 +681,7 @@
           "lossKg": 170,
           "totalKg": 17594,
           "goodRolls": 20,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 16764,
@@ -820,16 +692,9 @@
           "lossKg": 160,
           "totalKg": 17980,
           "goodRolls": 20,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 60,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-12",
@@ -838,23 +703,23 @@
       "targetOutput": 28,
       "lineSpeed": 1550,
       "speedSet": 1500,
-      "goodRate": 90.87533753375338,
+      "goodRate": 90.9,
       "goodTarget": 88,
-      "scrapRate": 9.124662466246624,
+      "scrapRate": 9.1,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS5001 673.1MM*0.356MM/RS5001 501.6MM*0.356MM",
       "thickness": "0.356 mm",
       "width": "673.1 / 501.6 mm",
       "orderNo": "RSVPE26004",
       "customer": "VPECA",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -863,11 +728,11 @@
       },
       "productionBreakdown": {
         "goodKg": 32308,
-        "rejectKg": 671,
+        "rejectKg": 677,
         "flakesKg": 1812,
         "purgingKg": 421,
         "lossKg": 340,
-        "totalKg": 35552
+        "totalKg": 35558
       },
       "shifts": {
         "day": {
@@ -879,33 +744,20 @@
           "lossKg": 160,
           "totalKg": 17364,
           "goodRolls": 36,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 60,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 16981,
           "rejectKg": 172,
-          "badProductKg": 0,
+          "badProductKg": 6,
           "flakesKg": 855,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18188,
+          "totalKg": 18194,
           "goodRolls": 50,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-13",
@@ -914,23 +766,23 @@
       "targetOutput": 28,
       "lineSpeed": 1550,
       "speedSet": 1500,
-      "goodRate": 82.5353172765169,
+      "goodRate": 82.5,
       "goodTarget": 88,
-      "scrapRate": 17.464682723483094,
+      "scrapRate": 17.5,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS5001 673.1MM*0.356MM/RS5001 501.6MM*0.356MM/RS2001 1193.8MM*0.457MM",
       "thickness": "0.356 / 0.457 mm",
       "width": "673.1 / 501.6 / 1193.8 mm",
       "orderNo": "RSVPE26004/RSHPS26005",
       "customer": "VEPCA/HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -955,13 +807,7 @@
           "lossKg": 170,
           "totalKg": 17280,
           "goodRolls": 43,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 60,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 14100,
@@ -972,16 +818,9 @@
           "lossKg": 150,
           "totalKg": 17264,
           "goodRolls": 24,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-14",
@@ -990,23 +829,23 @@
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
-      "goodRate": 89.49707382718367,
+      "goodRate": 89.5,
       "goodTarget": 88,
-      "scrapRate": 10.502926172816323,
+      "scrapRate": 10.5,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS2001 1193.8MM*0.457MM",
       "thickness": "0.457 mm",
       "width": "1193.8 mm",
       "orderNo": "RSHPS26005",
       "customer": "HPSUS",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 120,
         "production": 0,
@@ -1031,13 +870,7 @@
           "lossKg": 160,
           "totalKg": 17607,
           "goodRolls": 14,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 12032,
@@ -1048,16 +881,9 @@
           "lossKg": 140,
           "totalKg": 14346,
           "goodRolls": 10,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 120,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-15",
@@ -1066,23 +892,23 @@
       "targetOutput": 28,
       "lineSpeed": 1600,
       "speedSet": 1500,
-      "goodRate": 93.84610995406693,
+      "goodRate": 93.8,
       "goodTarget": 88,
-      "scrapRate": 6.1538900459330685,
+      "scrapRate": 6.2,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
-      "runState": "RUN",
-      "batchStatus": "批次进行中 / Batch Running",
+      "runState": "",
+      "batchStatus": "",
       "spec": "RS0001 730.0MM*0.500MM",
       "thickness": "0.5 mm",
       "width": "730 mm",
       "orderNo": "RSVCP206012",
       "customer": "VCPAU",
       "material": "15%新料 / 85%回料",
-      "traction": "张力稳定 / Stable Tension",
+      "traction": "",
       "downtime": {
         "changeover": 60,
         "production": 0,
@@ -1107,13 +933,7 @@
           "lossKg": 160,
           "totalKg": 18374,
           "goodRolls": 24,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
         "night": {
           "goodKg": 15372,
@@ -1124,55 +944,34 @@
           "lossKg": 160,
           "totalKg": 16677,
           "goodRolls": 21,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 60,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         }
-      },
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-16",
-      "shifts": {
-        "day": {
-          "goodKg": 15978,
-          "rejectKg": 380,
-          "badProductKg": 0,
-          "flakesKg": 880,
-          "purgingKg": 10,
-          "lossKg": 160,
-          "totalKg": 17408,
-          "goodRolls": 22,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
-        },
-        "night": {
-          "goodKg": 18193,
-          "rejectKg": 0,
-          "badProductKg": 0,
-          "flakesKg": 605,
-          "purgingKg": 451,
-          "lossKg": 190,
-          "totalKg": 19439,
-          "goodRolls": 25,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
-        }
-      },
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": 1600,
+      "speedSet": 1500,
+      "goodRate": 92.7,
+      "goodTarget": 88,
+      "scrapRate": 7.3,
+      "scrapLimit": 3,
+      "progress": 100,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "RS0001 730.0MM*0.650MM/RS0001 730.0MM*0.500MM",
+      "thickness": "0.65 / 0.5 mm",
+      "width": "730 mm",
+      "orderNo": "RSVCP26012/RSVCP27001",
+      "customer": "VCPAU",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
       "downtime": {
         "changeover": 0,
         "production": 0,
@@ -1187,28 +986,69 @@
         "lossKg": 350,
         "totalKg": 36847
       },
-      "dayRollsKg": [],
-      "nightRollsKg": [],
-      "goodRate": 92.73753629874888,
-      "scrapRate": 7.26246370125112,
-      "targetOutput": 28,
-      "dayTarget": 14,
-      "nightTarget": 14,
-      "customer": "",
-      "orderNo": "",
-      "traction": "",
-      "lineName": "PET-A01",
-      "runState": "",
-      "batchStatus": "",
-      "width": "",
-      "thickness": "",
-      "progress": 100,
-      "spec": "RS0001 730.0MM*0.650MM/RS0001 730.0MM*0.500MM",
-      "lineSpeed": 1600,
-      "needsReview": false
+      "shifts": {
+        "day": {
+          "goodKg": 15978,
+          "rejectKg": 380,
+          "badProductKg": 0,
+          "flakesKg": 880,
+          "purgingKg": 10,
+          "lossKg": 160,
+          "totalKg": 17408,
+          "goodRolls": 22,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 18193,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 605,
+          "purgingKg": 451,
+          "lossKg": 190,
+          "totalKg": 19439,
+          "goodRolls": 25,
+          "badRolls": 0
+        }
+      }
     },
     {
       "date": "2026-12-17",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": 1550,
+      "speedSet": 1500,
+      "goodRate": 89.5,
+      "goodTarget": 88,
+      "scrapRate": 10.5,
+      "scrapLimit": 3,
+      "progress": 100,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "RS001 1193.8MM*0.457MM/RS5001 590.5MM*0.457MM",
+      "thickness": "0.457 mm",
+      "width": "1193.8 / 590.5 mm",
+      "orderNo": "RSHPS26005/RSVPE26004",
+      "customer": "HPSUS/VPECA",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 240,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 29011,
+        "rejectKg": 1438,
+        "flakesKg": 1609,
+        "purgingKg": 0,
+        "lossKg": 350,
+        "totalKg": 32408
+      },
       "shifts": {
         "day": {
           "goodKg": 12178,
@@ -1219,49 +1059,916 @@
           "lossKg": 170,
           "totalKg": 13543,
           "goodRolls": 11,
-          "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 240,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "badRolls": 0
         },
-        "night": null
-      },
+        "night": {
+          "goodKg": 16833,
+          "rejectKg": 1028,
+          "badProductKg": 0,
+          "flakesKg": 824,
+          "purgingKg": 0,
+          "lossKg": 180,
+          "totalKg": 18865,
+          "goodRolls": 47,
+          "badRolls": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
       "downtime": {
         "changeover": 0,
-        "production": 240,
+        "production": 0,
         "equipment": 0,
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 12178,
-        "rejectKg": 410,
-        "flakesKg": 785,
-        "purgingKg": 0,
-        "lossKg": 170,
-        "totalKg": 13543
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
       },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-19",
       "dayRollsKg": [],
       "nightRollsKg": [],
-      "goodRate": 89.92099239459499,
-      "scrapRate": 10.079007605405007,
       "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
       "dayTarget": 14,
       "nightTarget": 14,
-      "customer": "",
-      "orderNo": "",
-      "traction": "",
-      "lineName": "PET-A01",
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "width": "",
+      "spec": "",
       "thickness": "",
-      "progress": 43.49285714285714,
-      "spec": "RS0001 730.0MM*0.500MM/RS001 1193.8MM*0.457MM",
-      "lineSpeed": 1550,
-      "needsReview": false
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-20",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-21",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-22",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-23",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-24",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-25",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-26",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-27",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-28",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-29",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-30",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
+    },
+    {
+      "date": "2026-12-31",
+      "dayRollsKg": [],
+      "nightRollsKg": [],
+      "targetOutput": 28,
+      "lineSpeed": null,
+      "speedSet": 1500,
+      "goodRate": 4.8,
+      "goodTarget": 88,
+      "scrapRate": 95.2,
+      "scrapLimit": 3,
+      "progress": 0.0071428571428571435,
+      "dayTarget": 14,
+      "nightTarget": 14,
+      "lineName": "PET-A01 主线 / PET-A01 Main Line",
+      "runState": "",
+      "batchStatus": "",
+      "spec": "",
+      "thickness": "",
+      "width": "",
+      "orderNo": "Type（规格）",
+      "customer": "Team",
+      "material": "15%新料 / 85%回料",
+      "traction": "",
+      "downtime": {
+        "changeover": 0,
+        "production": 0,
+        "equipment": 0,
+        "maintenance": 0
+      },
+      "productionBreakdown": {
+        "goodKg": 2,
+        "rejectKg": 16,
+        "flakesKg": 6,
+        "purgingKg": 8,
+        "lossKg": 10,
+        "totalKg": 42
+      },
+      "shifts": {
+        "day": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        },
+        "night": {
+          "goodKg": 1,
+          "rejectKg": 2,
+          "badProductKg": 6,
+          "flakesKg": 3,
+          "purgingKg": 4,
+          "lossKg": 5,
+          "totalKg": 21,
+          "goodRolls": 0,
+          "badRolls": 0
+        }
+      },
+      "downtimeUnverified": true
     }
   ],
   "qualityByDate": {
