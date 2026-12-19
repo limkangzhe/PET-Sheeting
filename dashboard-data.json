@@ -1,7 +1,7 @@
 {
-  "source": "Excel网页上传 / Excel Upload (December 2026 (15).xlsx)",
-  "syncedAt": "2026-12-18T05:21:12.741Z",
-  "selectedDate": "2026-12-31",
+  "source": "Excel网页上传 / Excel Upload (December 2026 (2).xlsx)",
+  "syncedAt": "2026-12-19T02:26:33.981Z",
+  "selectedDate": "2026-12-18",
   "dailyRecords": [
     {
       "date": "2026-12-01",
@@ -49,9 +49,9 @@
           "flakesKg": 853,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 18684,
           "goodRolls": 15,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18684
         },
         "night": {
           "goodKg": 14755,
@@ -60,9 +60,9 @@
           "flakesKg": 963,
           "purgingKg": 0,
           "lossKg": 150,
-          "totalKg": 16086,
           "goodRolls": 12,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16086
         }
       }
     },
@@ -112,9 +112,9 @@
           "flakesKg": 1661,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 18436,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18436
         },
         "night": {
           "goodKg": 16866,
@@ -123,9 +123,9 @@
           "flakesKg": 953,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 17989,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17989
         }
       }
     },
@@ -175,9 +175,9 @@
           "flakesKg": 933,
           "purgingKg": 453,
           "lossKg": 160,
-          "totalKg": 16232,
           "goodRolls": 12,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16232
         },
         "night": {
           "goodKg": 17876,
@@ -186,9 +186,9 @@
           "flakesKg": 895,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18951,
           "goodRolls": 15,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18951
         }
       }
     },
@@ -224,23 +224,23 @@
       },
       "productionBreakdown": {
         "goodKg": 30766,
-        "rejectKg": 505,
+        "rejectKg": 499,
         "flakesKg": 1830,
         "purgingKg": 763,
         "lossKg": 320,
-        "totalKg": 34184
+        "totalKg": 34178
       },
       "shifts": {
         "day": {
           "goodKg": 15344,
           "rejectKg": 427,
-          "badProductKg": 6,
+          "badProductKg": 0,
           "flakesKg": 880,
           "purgingKg": 400,
           "lossKg": 160,
-          "totalKg": 17217,
           "goodRolls": 13,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17211
         },
         "night": {
           "goodKg": 15422,
@@ -249,9 +249,9 @@
           "flakesKg": 950,
           "purgingKg": 363,
           "lossKg": 160,
-          "totalKg": 16967,
           "goodRolls": 13,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16967
         }
       }
     },
@@ -301,9 +301,9 @@
           "flakesKg": 1833,
           "purgingKg": 0,
           "lossKg": 150,
-          "totalKg": 17754,
           "goodRolls": 13,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17754
         },
         "night": {
           "goodKg": 16815,
@@ -312,9 +312,9 @@
           "flakesKg": 995,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18130,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18130
         }
       }
     },
@@ -364,9 +364,9 @@
           "flakesKg": 910,
           "purgingKg": 306,
           "lossKg": 150,
-          "totalKg": 15271,
           "goodRolls": 11,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 15271
         },
         "night": {
           "goodKg": 16154,
@@ -375,9 +375,9 @@
           "flakesKg": 810,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 17124,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17124
         }
       }
     },
@@ -427,9 +427,9 @@
           "flakesKg": 813,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 16738,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16738
         },
         "night": {
           "goodKg": 15816,
@@ -438,9 +438,9 @@
           "flakesKg": 1430,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 17416,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17416
         }
       }
     },
@@ -490,9 +490,9 @@
           "flakesKg": 745,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 16847,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16847
         },
         "night": {
           "goodKg": 14802,
@@ -501,9 +501,9 @@
           "flakesKg": 730,
           "purgingKg": 314,
           "lossKg": 160,
-          "totalKg": 16257,
           "goodRolls": 39,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16257
         }
       }
     },
@@ -553,9 +553,9 @@
           "flakesKg": 895,
           "purgingKg": 0,
           "lossKg": 130,
-          "totalKg": 14026,
           "goodRolls": 25,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 14026
         },
         "night": {
           "goodKg": 16379,
@@ -564,9 +564,9 @@
           "flakesKg": 720,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 17841,
           "goodRolls": 33,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17841
         }
       }
     },
@@ -616,9 +616,9 @@
           "flakesKg": 812,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18017,
           "goodRolls": 27,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18017
         },
         "night": {
           "goodKg": 15982,
@@ -627,9 +627,9 @@
           "flakesKg": 750,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 18790,
           "goodRolls": 26,
-          "badRolls": 4
+          "badRolls": 4,
+          "totalKg": 18790
         }
       }
     },
@@ -679,9 +679,9 @@
           "flakesKg": 676,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 17594,
           "goodRolls": 20,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17594
         },
         "night": {
           "goodKg": 16764,
@@ -690,9 +690,9 @@
           "flakesKg": 801,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 17980,
           "goodRolls": 20,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17980
         }
       }
     },
@@ -728,11 +728,11 @@
       },
       "productionBreakdown": {
         "goodKg": 32308,
-        "rejectKg": 677,
+        "rejectKg": 671,
         "flakesKg": 1812,
         "purgingKg": 421,
         "lossKg": 340,
-        "totalKg": 35558
+        "totalKg": 35552
       },
       "shifts": {
         "day": {
@@ -742,20 +742,20 @@
           "flakesKg": 957,
           "purgingKg": 421,
           "lossKg": 160,
-          "totalKg": 17364,
           "goodRolls": 36,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17364
         },
         "night": {
           "goodKg": 16981,
           "rejectKg": 172,
-          "badProductKg": 6,
+          "badProductKg": 0,
           "flakesKg": 855,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18194,
           "goodRolls": 50,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18188
         }
       }
     },
@@ -805,9 +805,9 @@
           "flakesKg": 1592,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 17280,
           "goodRolls": 43,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17280
         },
         "night": {
           "goodKg": 14100,
@@ -816,9 +816,9 @@
           "flakesKg": 825,
           "purgingKg": 370,
           "lossKg": 150,
-          "totalKg": 17264,
           "goodRolls": 24,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17264
         }
       }
     },
@@ -868,9 +868,9 @@
           "flakesKg": 829,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 17607,
           "goodRolls": 14,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17607
         },
         "night": {
           "goodKg": 12032,
@@ -879,9 +879,9 @@
           "flakesKg": 929,
           "purgingKg": 311,
           "lossKg": 140,
-          "totalKg": 14346,
           "goodRolls": 10,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 14346
         }
       }
     },
@@ -931,9 +931,9 @@
           "flakesKg": 0,
           "purgingKg": 360,
           "lossKg": 160,
-          "totalKg": 18374,
           "goodRolls": 24,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18374
         },
         "night": {
           "goodKg": 15372,
@@ -942,9 +942,9 @@
           "flakesKg": 867,
           "purgingKg": 0,
           "lossKg": 160,
-          "totalKg": 16677,
           "goodRolls": 21,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 16677
         }
       }
     },
@@ -994,9 +994,9 @@
           "flakesKg": 880,
           "purgingKg": 10,
           "lossKg": 160,
-          "totalKg": 17408,
           "goodRolls": 22,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 17408
         },
         "night": {
           "goodKg": 18193,
@@ -1005,9 +1005,9 @@
           "flakesKg": 605,
           "purgingKg": 451,
           "lossKg": 190,
-          "totalKg": 19439,
           "goodRolls": 25,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 19439
         }
       }
     },
@@ -1057,9 +1057,9 @@
           "flakesKg": 785,
           "purgingKg": 0,
           "lossKg": 170,
-          "totalKg": 13543,
           "goodRolls": 11,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 13543
         },
         "night": {
           "goodKg": 16833,
@@ -1068,9 +1068,9 @@
           "flakesKg": 824,
           "purgingKg": 0,
           "lossKg": 180,
-          "totalKg": 18865,
           "goodRolls": 47,
-          "badRolls": 0
+          "badRolls": 0,
+          "totalKg": 18865
         }
       }
     },
@@ -1079,23 +1079,23 @@
       "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
-      "lineSpeed": null,
+      "lineSpeed": 1550,
       "speedSet": 1500,
-      "goodRate": 4.8,
+      "goodRate": 88.8,
       "goodTarget": 88,
-      "scrapRate": 95.2,
+      "scrapRate": 11.2,
       "scrapLimit": 3,
-      "progress": 0.0071428571428571435,
+      "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "",
-      "thickness": "",
-      "width": "",
-      "orderNo": "Type（规格）",
-      "customer": "Team",
+      "spec": "RS5001 565.1MM*0.432MM",
+      "thickness": "0.432 mm",
+      "width": "565.1 mm",
+      "orderNo": "RSVPE26004",
+      "customer": "VEPCA",
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
@@ -1105,38 +1105,37 @@
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 2,
-        "rejectKg": 16,
-        "flakesKg": 6,
-        "purgingKg": 8,
-        "lossKg": 10,
-        "totalKg": 42
+        "goodKg": 32804,
+        "rejectKg": 1120,
+        "flakesKg": 2659,
+        "purgingKg": 0,
+        "lossKg": 350,
+        "totalKg": 36933
       },
       "shifts": {
         "day": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 15849,
+          "rejectKg": 929,
+          "badProductKg": 0,
+          "flakesKg": 1018,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "goodRolls": 46,
+          "badRolls": 0,
+          "totalKg": 17966
         },
         "night": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 16955,
+          "rejectKg": 191,
+          "badProductKg": 0,
+          "flakesKg": 1641,
+          "purgingKg": 0,
+          "lossKg": 180,
+          "goodRolls": 53,
+          "badRolls": 0,
+          "totalKg": 18967
         }
-      },
-      "downtimeUnverified": true
+      }
     },
     {
       "date": "2026-12-19",
