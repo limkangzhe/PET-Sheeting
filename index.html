@@ -1157,7 +1157,8 @@
 
     function reconcileShift(date, summary, daily) {
       if (summary?.goodKg !== daily?.goodKg || summary?.totalKg !== daily?.totalKg) {
-        throw new Error(date + " 班次数据与总表不符 / Check shift totals");
+        const weight = shift => shift ? kgText(shift.goodKg) + " / " + kgText(shift.totalKg) : "缺失 / Missing";
+        throw new Error(date + " 正品与总重不符 / Check shift totals · 总表 Summary " + weight(summary) + " · 日报 Daily " + weight(daily));
       }
       if (!summary) return null;
       const next = {...summary};
@@ -1191,14 +1192,15 @@
       if (lower.endsWith(".xlsx")) {
         const workbook = await parseXlsxFile(file);
         const month = inferMonthFromName(name);
-        const summaryRecords = parseTotalProductionRows(workbook.sheets.get("总产量") || firstNonEmptySheet(workbook), month);
+        const summaryRecords = productionSummary(workbook, month);
         const dailyRecords = parseDailyWorksheets(workbook, month, summaryRecords);
         const records = new Map([...summaryRecords, ...dailyRecords]);
         for (const [date, summary] of summaryRecords) {
           const record = dailyRecords.get(date);
           if (!record || !summary.shifts) continue;
           for (const key of ["day","night"]) {
-            record.shifts[key] = reconcileShift(date,summary.shifts[key],record.shifts[key]);
+            const label = date + (key === "day" ? " 早班 Day" : " 晚班 Night");
+            record.shifts[key] = reconcileShift(label,summary.shifts[key],record.shifts[key]);
           }
           applyProductionFormula(record, PetProductionMetrics.sumShifts(record.shifts));
         }
@@ -1228,6 +1230,47 @@
 
     function importMessage(parsed, tone, title, detail) {
       parsed.messages.push({ tone, title, detail });
+    }
+
+    function planProductionImport(existing, incoming) {
+      const merged = new Map(existing.map(r => [r.date,r]));
+      const accepted = [], skipped = [];
+      for (const record of incoming) {
+        const stored = merged.get(record.date);
+        const missing = stored && !isEmptyTemplate(stored) && ["day","night"].find(key =>
+          (!stored.shifts || PetProductionMetrics.shiftStats(stored,key).reported) &&
+          !PetProductionMetrics.shiftStats(record,key).reported);
+        if (missing) {
+          skipped.push(record.date + (missing === "day" ? " 缺早班 / Day missing" : " 缺晚班 / Night missing"));
+          continue;
+        }
+        merged.set(record.date,record);
+        accepted.push(record);
+      }
+      return {records:[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)), accepted, skipped};
+    }
+
+    function previewProduction(parsed, file, production) {
+      const existing = data.syncedAt || localOverride ? data.dailyRecords : [];
+      const {accepted, skipped} = planProductionImport(existing, production.dailyRecords);
+      if (skipped.length) {
+        importMessage(parsed, "warning", "保留原有整日数据 / Existing days kept", skipped.join(" · "));
+      }
+      if (!accepted.length) throw new Error("没有可更新的完整记录，请选择最新日报 / No eligible records. Select a newer report.");
+      const last = accepted.at(-1);
+      const preview = ["day","night"].map(key => {
+        const shift = PetProductionMetrics.shiftStats(last,key);
+        return (key === "day" ? "早班 Day " : "晚班 Night ") + (shift.reported ? kgText(shift.goodKg) : "待报 / Pending");
+      });
+      importMessage(parsed, "", "生产日报 / Production · " + file.name,
+        accepted.length + " 天 / days · " + last.date + " · " + preview.join(" · "));
+      const current = reportView().dates[0];
+      if (existing.length && current && last.date < current) {
+        importMessage(parsed, "warning", "历史报表 / Historical report",
+          "看板已有 " + current + " 的数据，请核对文件版本 / Newer data on dashboard");
+      }
+      return { ...production, dailyRecords:accepted,
+        selectedDate:accepted.some(r=>r.date === production.selectedDate) ? production.selectedDate : last.date };
     }
 
     function resolveImportDate(parsed) {
@@ -1325,14 +1368,13 @@
           const payload = await buildPayloadFromFile(files.production);
           const production = normalizeSyncedData(payload);
           if (!production) throw new Error("Uploaded file did not contain dashboard records.");
-          parsed.production = {
+          parsed.production = previewProduction(parsed, files.production, {
             dailyRecords: production.dailyRecords,
             selectedDate: production.selectedDate,
             qualityByDate: production.qualityByDate,
             thicknessByDate: production.thicknessByDate,
             source: payload.source
-          };
-          importMessage(parsed, "", "生产日报 / Production", `${files.production.name}: ${production.dailyRecords.length} daily records, selected ${production.selectedDate}`);
+          });
         } catch (error) {
           const detail = error.message || String(error);
           parsed.errors.push(detail);
@@ -1398,17 +1440,11 @@
           selectedDate: resolution.selectedDate
         };
         if (parsed.production) {
-          const merged = new Map(data.syncedAt || localOverride ? data.dailyRecords.map(r=>[r.date,r]) : []);
-          for (const incoming of parsed.production.dailyRecords) {
-            const stored = merged.get(incoming.date);
-            if (stored && !isEmptyTemplate(stored) && ["day","night"].some(key=>(!stored.shifts || PetProductionMetrics.shiftStats(stored,key).reported) &&
-                !PetProductionMetrics.shiftStats(incoming,key).reported)) {
-              throw new Error(incoming.date+" 缺少已报班次 / Cannot replace a reported shift");
-            }
-            merged.set(incoming.date,incoming);
-          }
+          const existing = data.syncedAt || localOverride ? data.dailyRecords : [];
+          const merged = planProductionImport(existing, parsed.production.dailyRecords);
+          if (merged.skipped.length) throw new Error("数据已变化，请重新选择文件 / Data changed: " + merged.skipped.join(" · "));
           patch.production = {
-            dailyRecords: [...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)),
+            dailyRecords: merged.records,
             selectedDate: parsed.production.selectedDate
           };
           patch.qualityByDate = mergeReports(parsed.production.qualityByDate,data.qualityByDate,patch.qualityByDate);
@@ -1449,10 +1485,35 @@
       }
     }
 
+    function productionSummary({sheets, summaryRefs}, month) {
+      const source = sheets.get("总产量");
+      if (!source) return parseTotalProductionRows(firstNonEmptySheet({sheets}),month);
+      const rows = source.map(row=>row.slice());
+      const header = rows.find(row=>row && same(row[1],"Shift") && same(row[3],"成品"));
+      if (header) {
+        // The exported template sometimes has a damaged A1 date heading.
+        if (same(header[0],"..+")) header[0] = "Date";
+        // Feishu may omit cached values. Read only same-day, direct references, never evaluate formulas.
+        summaryRefs?.forEach((refs,index)=>{
+          const row = rows[index];
+          const day = parseDay(row?.[0]);
+          if (!day || !parseShiftValue(row[1])) return;
+          refs.forEach((formula,col)=>{
+            if (col < 3 || col > 11 || col === 8 || text(row[col])) return;
+            const match = formula.match(/^'(\d{1,2})'!\$?([A-Z]{1,2})\$?([1-9]\d{0,2})$/);
+            if (!match || Number(match[1]) !== day) return;
+            const value = sheets.get(match[1])?.[Number(match[3])-1]?.[colIndexFromRef(match[2])];
+            if (text(value) && Number.isFinite(Number(value))) row[col] = value;
+          });
+        });
+      }
+      return parseTotalProductionRows(rows,month);
+    }
+
     function parseTotalProductionRows(values, month) {
       const records = new Map();
       if (!values.length) return records;
-      const headerRowIndex = values.findIndex((row) => row.some((cell) => same(cell, "Date") || same(cell, "日期")));
+      const headerRowIndex = values.findIndex((row) => row?.some((cell) => same(cell, "Date") || same(cell, "日期")));
       if (headerRowIndex < 0) return records;
       const header = values[headerRowIndex].map((cell) => String(cell || "").trim());
       const columns = {
@@ -1473,6 +1534,7 @@
       };
 
       for (const row of values.slice(headerRowIndex + 1)) {
+        if (!row) continue;
         const day = parseDay(row[columns.date]);
         const shift = parseShiftValue(row[columns.shift]);
         if (!day || !shift) continue;
@@ -1513,8 +1575,9 @@
         if (blocks.length > 2) throw new Error(sheetName + " 班次过多 / Too many shifts");
         if (blocks.length === 2 && blocks[0].shift === blocks[1].shift) {
           const summary = summaries.get(blocks[0].date)?.shifts;
-          if (!summary || summary.day?.goodKg !== blocks[0].values.goodKg || summary.night?.goodKg !== blocks[1].values.goodKg) {
-            throw new Error(blocks[0].date + " 班次重复，请核对 / Duplicate shift labels");
+          if (!summary || summary.day?.goodKg === summary.night?.goodKg ||
+              summary.day?.goodKg !== blocks[0].values.goodKg || summary.night?.goodKg !== blocks[1].values.goodKg) {
+            throw new Error(blocks[0].date + " 班次重复，总产量无法核实。请核对日报上下两栏的 Shift / Check both shift labels.");
           }
           blocks[0].shift = "day";
           blocks[1].shift = "night";
@@ -1771,13 +1834,14 @@
       const sharedStrings = parseSharedStrings(textEntry(zip, "xl/sharedStrings.xml"));
       const rels = parseRelationships(textEntry(zip, "xl/_rels/workbook.xml.rels"));
       const sheets = new Map();
+      const summaryRefs = [];
       for (const sheet of parseWorkbookSheets(textEntry(zip, "xl/workbook.xml"))) {
         const target = rels.get(sheet.rId);
         if (!target) continue;
         const sheetPath = `xl/${target.replace(/^\/?xl\//, "").replace(/^\//, "")}`;
-        sheets.set(sheet.name, parseWorksheet(textEntry(zip, sheetPath), sharedStrings));
+        sheets.set(sheet.name, parseWorksheet(textEntry(zip, sheetPath), sharedStrings, sheet.name === "总产量" ? summaryRefs : null));
       }
-      return { sheets };
+      return { sheets, summaryRefs };
     }
 
     async function readZipEntries(buffer) {
@@ -1852,7 +1916,7 @@
         .filter((sheet) => sheet.name && sheet.rId);
     }
 
-    function parseWorksheet(xml, sharedStrings) {
+    function parseWorksheet(xml, sharedStrings, refs = null) {
       const rows = [];
       for (const rowMatch of xml.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)) {
         const rowAttrs = attrsOf(rowMatch[1]);
@@ -1860,7 +1924,12 @@
         rows[rowIndex] ||= [];
         for (const cellMatch of rowMatch[2].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
           const attrs = attrsOf(cellMatch[1]);
-          rows[rowIndex][colIndexFromRef(attrs.r)] = cellValue(cellMatch[2], attrs.t, sharedStrings);
+          const col = colIndexFromRef(attrs.r);
+          rows[rowIndex][col] = cellValue(cellMatch[2], attrs.t, sharedStrings);
+          if (refs && col >= 3 && col <= 11 && col !== 8) {
+            const formula = cellMatch[2].match(/<f\b[^>]*>([^<]+)<\/f>/);
+            if (formula) (refs[rowIndex] ||= [])[col] = decodeXml(formula[1]);
+          }
         }
       }
       return rows.map((row) => row || []);
@@ -1895,7 +1964,7 @@
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
         .replace(/&quot;/g, "\"")
-        .replace(/&apos;/g, "'")
+        .replace(/&(?:apos|#39|#x27);/gi, "'")
         .replace(/&amp;/g, "&");
     }
 

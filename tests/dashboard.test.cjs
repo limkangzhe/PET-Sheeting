@@ -104,6 +104,56 @@ test('daily blocks read late Rej Roll cells, and repeated shift labels need the 
   assert.equal(r.downtimeUnverified,true);
 });
 
+test('Feishu uncached summary links identify repeated labels without executing formulas',()=>{
+  const app=dashboard();
+  const decoded=[];
+  app.parseWorksheet('<row r="2"><c r="D2"><f>&#39;5&#39;!L8</f></c></row>',[],decoded);
+  assert.equal(decoded[1][3],"'5'!L8");
+  const summary=[['..+','Shift','ID','成品','不良品','边料破碎','机头料','无形损耗','不良品破碎','不合格品Kg','合格品卷材','不合格品卷材','产量'],
+    ['5','Morning'],['5','Night']];
+  const rows=Array.from({length:60},()=>[]);
+  const refs=[];
+  for (const [idx,offset,weight] of [[1,0,900],[2,30,1200]]) {
+    rows[offset+3]=['Date',5,'Shift','Morning'];
+    rows[offset+4][10]='Goods Roll';
+    rows[offset+4][13]=3;
+    rows[offset+7][9]='Goods';
+    rows[offset+7][11]=weight;
+    rows[offset+8][9]='Reject';
+    rows[offset+8][11]=10;
+    refs[idx]=[];
+    for(const [col,ref] of [[3,'L'+(8+offset)],[4,'L'+(9+offset)],[10,'N'+(5+offset)]]) {
+      refs[idx][col]="'5'!"+ref;
+    }
+  }
+  const sheets=new Map([['总产量',summary],['5',rows]]);
+  const total=app.productionSummary({sheets,summaryRefs:refs},'2026-12');
+  const r=app.parseDailyWorksheets({sheets},'2026-12',total).get('2026-12-05');
+  assert.equal(r.shifts.night.goodKg,1200);
+  assert.equal(total.get(r.date).shifts.day.totalKg,910);
+  rows[37][11]=900;
+  assert.throws(()=>app.parseDailyWorksheets({sheets},'2026-12',app.productionSummary({sheets,summaryRefs:refs},'2026-12')),/班次/);
+  rows[37][11]=1200;
+  for(const formula of ["'4'!L38","SUM('5'!L38)","'[file]5'!L38"]) {
+    refs[2][3]=formula;
+    assert.throws(()=>app.parseDailyWorksheets({sheets},'2026-12',app.productionSummary({sheets,summaryRefs:refs},'2026-12')),/班次/);
+  }
+});
+
+test('preview and confirmation retain complete days missing a shift in an older Excel export',()=>{
+  const app=dashboard();
+  const day={goodKg:900}, night={goodKg:1200};
+  const complete={date:'2026-12-05',shifts:{day,night}};
+  const partial={date:complete.date,shifts:{day}};
+  const next={...complete,date:'2026-12-06'};
+  const result=app.planProductionImport([complete],[partial,next]);
+  assert.deepEqual([...result.records],[complete,next]);
+  assert.deepEqual([...result.accepted],[next]);
+  assert.match(result.skipped.join(),/12-05.*晚班/);
+  assert.equal(app.planProductionImport([complete],[partial]).accepted.length,0);
+  assert.equal(app.planProductionImport([partial],[complete]).records[0],complete);
+});
+
 test('hourly fallback rejects impossible single-shift downtime',()=>{
   const app=dashboard();
   const record=app.createParsedRecord('2026-01-01');
