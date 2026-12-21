@@ -650,7 +650,7 @@
   </aside>
 
   <script src="vendor/pdf.min.js"></script>
-  <script src="production-metrics.js"></script>
+  <script src="production-metrics.js?v=template-check"></script>
   <script src="quality-import.js"></script>
   <script src="tv.js?v=report-days"></script>
   <script>
@@ -970,13 +970,7 @@
     }
 
     function isEmptyTemplate(record) {
-      // Older imports read row numbers 1..6 from the next Excel section.
-      const isCounter = s => s && s.goodKg === 1 && s.rejectKg === 2 && s.flakesKg === 3 &&
-        s.purgingKg === 4 && s.lossKg === 5 && s.badProductKg === 6 && s.totalKg === 21 &&
-        s.goodRolls === 0 && s.badRolls === 0;
-      return isCounter(record.shifts?.day) && isCounter(record.shifts?.night) &&
-        !record.dayRollsKg?.length && !record.nightRollsKg?.length &&
-        record.productionBreakdown?.totalKg === 42;
+      return PetProductionMetrics.isEmptyTemplate(record);
     }
 
     function getRecord(date = viewDate) {

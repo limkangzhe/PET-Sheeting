@@ -65,6 +65,16 @@
     return dailyRecords?.size ? dailyRecords : summaryRecords;
   }
 
+  function isEmptyTemplate(record) {
+    // Older imports read the next Excel section's row numbers as weights.
+    const isCounter = s => s && s.goodKg === 1 && s.rejectKg === 2 && s.flakesKg === 3 &&
+      s.purgingKg === 4 && s.lossKg === 5 && s.badProductKg === 6 && s.totalKg === 21 &&
+      s.goodRolls === 0 && s.badRolls === 0;
+    return isCounter(record.shifts?.day) && isCounter(record.shifts?.night) &&
+      !record.dayRollsKg?.length && !record.nightRollsKg?.length &&
+      record.productionBreakdown?.totalKg === 42;
+  }
+
   function shiftStats(record, name) {
     const shift = record.shifts?.[name];
     const rolls = record[name + "RollsKg"] || [];
@@ -89,6 +99,7 @@
   }
 
   return {
+    isEmptyTemplate,
     shiftStats, sumShifts, validDowntime,
     breakdownFromParts,
     reconcileRecordBreakdown,

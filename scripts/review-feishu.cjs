@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { execFileSync } = require("node:child_process");
-const { shiftStats, sumShifts, validDowntime } = require("../production-metrics.js");
+const { isEmptyTemplate, shiftStats, sumShifts, validDowntime } = require("../production-metrics.js");
 
 const fields = ["goodKg","rejectKg","badProductKg","flakesKg","purgingKg","lossKg","totalKg","goodRolls","badRolls"];
 const categories = ["changeover","production","equipment","maintenance"];
@@ -24,6 +24,14 @@ function readWeights(row, label) {
   return values;
 }
 
+// Keep the original rows in the payload. Ignore counters only when there is
+// no independent evidence of production or a recorded stop.
+function isPlaceholder(record) {
+  return isEmptyTemplate(record) && !record.spec && record.lineSpeed == null &&
+    [record,record.shifts.day,record.shifts.night].every(r =>
+      Object.values(r.downtime || {}).every(value => value === 0));
+}
+
 function review(base, input) {
   const { month, rows, totals, details = {} } = input;
   check(/^\d{4}-(0[1-9]|1[0-2])$/.test(month) && rows?.length, "Expected a populated month");
@@ -36,6 +44,7 @@ function review(base, input) {
     check(date.startsWith(month+"-") && productionDate(date) === date && !seen.has(date), "Invalid or duplicate date " + date);
     seen.add(date);
     const old = records.get(date);
+    const placeholder = old && isPlaceholder(old);
     const shifts = {};
     for (const key of ["day","night"]) {
       const label = date + " " + key;
@@ -43,7 +52,7 @@ function review(base, input) {
       const detail = details[date]?.[key];
       const prior = shiftStats(old || {},key);
       if (!values.totalKg && !detail?.confirmedStop) {
-        check(!prior.reported && !values.goodRolls && !values.badRolls, label + ": unexpected empty shift");
+        check((placeholder || !prior.reported) && !values.goodRolls && !values.badRolls, label + ": unexpected empty shift");
         shifts[key] = null;
         continue;
       }
@@ -51,7 +60,7 @@ function review(base, input) {
       shifts[key] = values;
     }
     if (!shifts.day && !shifts.night) {
-      check(!old, date + ": missing production");
+      check(!old || placeholder, date + ": missing production");
       continue;
     }
     const parts = sumShifts(shifts);
@@ -92,6 +101,7 @@ function review(base, input) {
       customer:old?.customer || "", orderNo:old?.orderNo || "", traction:old?.traction || "",
       lineName:old?.lineName || "PET-A01",runState:old?.runState || "",batchStatus:old?.batchStatus || "",
       width:old?.width || "",thickness:old?.thickness || "" };
+    if (next.downtimeUnverified) next.downtimeUnverified = false;
     next.progress = Math.min(100,parts.goodKg / (10 * next.targetOutput));
     next.spec = typeof last.spec === "string" && last.spec.trim() ? last.spec.trim() : old?.spec || "";
     next.lineSpeed = Number.isFinite(last.lineSpeed) && last.lineSpeed >= 0 ? last.lineSpeed : old?.lineSpeed ?? null;
@@ -103,11 +113,13 @@ function review(base, input) {
     }
   }
   for (const key of fields) check(sums[key] === expected[key], "Month mismatch: " + key);
-  for (const date of records.keys()) check(!date.startsWith(month + "-") || seen.has(date), "Missing date: " + date);
-  check(seen.size && [...records.keys()].some(date=>date.startsWith(month+"-")), "No data");
+  const reported = [...records.values()].filter(r => !isPlaceholder(r));
+  const monthRecords = reported.filter(r => r.date.startsWith(month + "-"));
+  for (const {date} of monthRecords) check(seen.has(date), "Missing date: " + date);
+  check(monthRecords.length, "No data");
   if (!changes.length) return {payload:base,warnings,changes};
   const dailyRecords = [...records.values()].sort((a,b)=>a.date.localeCompare(b.date));
-  const payload = { ...base, dailyRecords, selectedDate:dailyRecords.at(-1).date,
+  const payload = { ...base, dailyRecords, selectedDate:reported.map(r=>r.date).sort().at(-1),
     source:"飞书日报 / Feishu", syncedAt:new Date().toISOString() };
   return {payload, warnings, changes};
 }

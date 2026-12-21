@@ -71,3 +71,46 @@ test("a single shift cannot replace legacy production without two verified shift
   const stored={date,productionBreakdown:{goodKg:1800},dayRollsKg:[900],nightRollsKg:[]};
   assert.throws(()=>review({dailyRecords:[stored]},input),/legacy/);
 });
+
+const numberedShift = { goodKg:1, rejectKg:2, flakesKg:3, purgingKg:4, lossKg:5,
+  badProductKg:6, totalKg:21, goodRolls:0, badRolls:0 };
+function template(date) {
+  return { date, dayRollsKg:[], nightRollsKg:[], shifts:{day:numberedShift,night:numberedShift},
+    productionBreakdown:{goodKg:2,rejectKg:16,flakesKg:6,purgingKg:8,lossKg:10,totalKg:42},
+    downtime:{changeover:0,production:0,equipment:0,maintenance:0},downtimeUnverified:true };
+}
+
+test("verified shifts replace only their own Excel counters and never select later templates",()=>{
+  const first = "2026-01-30";
+  const stored = {...base,dailyRecords:[...base.dailyRecords,template(first),template(date)]};
+  const before = structuredClone(stored);
+  const report = {...input, rows:[{date:first,day,night:empty},{date,day:empty,night:empty}],
+    details:{[first]:input.details[date]}};
+  const {payload,changes} = review(stored,report);
+  assert.deepEqual(changes,[first]);
+  assert.equal(payload.selectedDate,first);
+  assert.equal(payload.dailyRecords[1].shifts.night,null);
+  assert.equal(payload.dailyRecords[1].downtime.changeover,60);
+  assert.equal(payload.dailyRecords[1].downtimeUnverified,false);
+  assert.deepEqual(payload.dailyRecords[2],before.dailyRecords[2]);
+  assert.deepEqual(payload.qualityByDate,before.qualityByDate);
+  assert.deepEqual(payload.thicknessByDate,before.thicknessByDate);
+  assert.deepEqual(stored,before);
+  assert.deepEqual(review(payload,report).changes,[]);
+  assert.deepEqual(review(payload,{...report,rows:report.rows.slice(0,1)}).changes,[]);
+  assert.throws(()=>review(payload,{...report,rows:report.rows.slice(1),totals:empty}),/Missing date/);
+});
+
+test("near matches and evidence of production still stop an empty overwrite",()=>{
+  const blank={...input,rows:[{date,day:empty,night:empty}],totals:empty,details:{}};
+  for (const change of [
+    r=>r.nightRollsKg=[100], r=>r.shifts.night={...numberedShift,goodRolls:1},
+    r=>r.shifts.day={...numberedShift,lossKg:4}, r=>r.productionBreakdown.totalKg=43,
+    r=>r.downtime.maintenance=60, r=>r.lineSpeed=1250, r=>r.spec="450MM*0.350MM"
+  ]) {
+    const r=template(date);
+    change(r);
+    assert.throws(()=>review({dailyRecords:[r]},blank),/unexpected empty shift/);
+  }
+  assert.throws(()=>review({dailyRecords:[template(date)]},{...input,details:{}}),/verify daily report/);
+});
