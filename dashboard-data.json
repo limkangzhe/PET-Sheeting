@@ -1,7 +1,7 @@
 {
-  "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-21T03:52:50.543Z",
-  "selectedDate": "2026-12-20",
+  "source": "Excel网页上传 / Excel Upload (December 2026 (17).xlsx)",
+  "syncedAt": "2026-12-22T00:07:43.307Z",
+  "selectedDate": "2026-12-21",
   "dailyRecords": [
     {
       "date": "2026-12-01",
@@ -1144,21 +1144,21 @@
       "targetOutput": 28,
       "lineSpeed": 940,
       "speedSet": 1500,
-      "goodRate": 86.33255129037089,
+      "goodRate": 86.3,
       "goodTarget": 88,
-      "scrapRate": 13.667448709629111,
+      "scrapRate": 13.7,
       "scrapLimit": 3,
-      "progress": 61.767857142857146,
+      "progress": 61.76785714285714,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
       "spec": "RS8001 550.0MM*0.200MM",
-      "thickness": "",
-      "width": "",
-      "orderNo": "Type（规格）",
-      "customer": "Team",
+      "thickness": "0.2 mm",
+      "width": "550 mm",
+      "orderNo": "RSLOV26004",
+      "customer": "GVIZA",
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
@@ -1183,15 +1183,9 @@
           "flakesKg": 659,
           "purgingKg": 0,
           "lossKg": 110,
-          "totalKg": 10382,
           "goodRolls": 19,
           "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "totalKg": 10382
         },
         "night": {
           "goodKg": 8213,
@@ -1200,19 +1194,11 @@
           "flakesKg": 489,
           "purgingKg": 389,
           "lossKg": 90,
-          "totalKg": 9651,
           "goodRolls": 14,
           "badRolls": 0,
-          "downtime": {
-            "changeover": 60,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "totalKg": 9651
         }
-      },
-      "downtimeUnverified": false,
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-20",
@@ -1221,9 +1207,9 @@
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
-      "goodRate": 91.35536940608256,
+      "goodRate": 91.4,
       "goodTarget": 88,
-      "scrapRate": 8.64463059391744,
+      "scrapRate": 8.6,
       "scrapLimit": 3,
       "progress": 86.46785714285714,
       "dayTarget": 14,
@@ -1232,10 +1218,10 @@
       "runState": "",
       "batchStatus": "",
       "spec": "RS8001 535.0MM*0.350MM",
-      "thickness": "",
-      "width": "",
-      "orderNo": "Type（规格）",
-      "customer": "Team",
+      "thickness": "0.35 mm",
+      "width": "535 mm",
+      "orderNo": "RSLOV26004",
+      "customer": "GVIZA",
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
@@ -1260,15 +1246,9 @@
           "flakesKg": 1221,
           "purgingKg": 0,
           "lossKg": 90,
-          "totalKg": 9799,
           "goodRolls": 14,
           "badRolls": 0,
-          "downtime": {
-            "changeover": 30,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "totalKg": 9799
         },
         "night": {
           "goodKg": 15843,
@@ -1277,83 +1257,74 @@
           "flakesKg": 710,
           "purgingKg": 0,
           "lossKg": 150,
-          "totalKg": 16703,
           "goodRolls": 28,
           "badRolls": 0,
-          "downtime": {
-            "changeover": 0,
-            "production": 0,
-            "equipment": 0,
-            "maintenance": 0
-          }
+          "totalKg": 16703
         }
-      },
-      "downtimeUnverified": false,
-      "needsReview": false
+      }
     },
     {
       "date": "2026-12-21",
       "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
-      "lineSpeed": null,
+      "lineSpeed": 1530,
       "speedSet": 1500,
-      "goodRate": 4.8,
+      "goodRate": 87.9,
       "goodTarget": 88,
-      "scrapRate": 95.2,
+      "scrapRate": 12.1,
       "scrapLimit": 3,
-      "progress": 0.0071428571428571435,
+      "progress": 65.17142857142856,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "",
-      "thickness": "",
-      "width": "",
-      "orderNo": "Type（规格）",
-      "customer": "Team",
+      "spec": "RS8001 535.0MM*0.350MM",
+      "thickness": "0.35 mm",
+      "width": "535 mm",
+      "orderNo": "RSLOV26004",
+      "customer": "GVIZA",
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
         "changeover": 0,
-        "production": 0,
+        "production": 570,
         "equipment": 0,
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 2,
-        "rejectKg": 16,
-        "flakesKg": 6,
-        "purgingKg": 8,
-        "lossKg": 10,
-        "totalKg": 42
+        "goodKg": 18248,
+        "rejectKg": 1298,
+        "flakesKg": 773,
+        "purgingKg": 270,
+        "lossKg": 160,
+        "totalKg": 20749
       },
       "shifts": {
         "day": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 2231,
+          "rejectKg": 820,
+          "badProductKg": 0,
+          "flakesKg": 0,
+          "purgingKg": 0,
+          "lossKg": 0,
+          "goodRolls": 4,
+          "badRolls": 0,
+          "totalKg": 3051
         },
         "night": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 16017,
+          "rejectKg": 478,
+          "badProductKg": 0,
+          "flakesKg": 773,
+          "purgingKg": 270,
+          "lossKg": 160,
+          "goodRolls": 28,
+          "badRolls": 0,
+          "totalKg": 17698
         }
-      },
-      "downtimeUnverified": true
+      }
     },
     {
       "date": "2026-12-22",
