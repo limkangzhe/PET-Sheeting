@@ -1,6 +1,6 @@
 {
   "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-23T13:30:06.569Z",
+  "syncedAt": "2026-12-24T00:46:26.272Z",
   "selectedDate": "2026-12-23",
   "dailyRecords": [
     {
@@ -1420,19 +1420,19 @@
       "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
-      "lineSpeed": 1180,
+      "lineSpeed": 1450,
       "speedSet": 1500,
-      "goodRate": 84.51621567179211,
+      "goodRate": 84.03039397228785,
       "goodTarget": 88,
-      "scrapRate": 15.483784328207882,
+      "scrapRate": 15.969606027712151,
       "scrapLimit": 3,
-      "progress": 44.95357142857143,
+      "progress": 94,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "RS0001 730.0MM*0.350MM/RS8001 1350.0MM*0.200MM",
+      "spec": "RS8001 1350.0MM*0.200MM/RS8001 666.8MM*0.254",
       "thickness": "",
       "width": "",
       "orderNo": "Type（规格）",
@@ -1446,12 +1446,12 @@
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 12587,
-        "rejectKg": 848,
-        "flakesKg": 1318,
+        "goodKg": 26320,
+        "rejectKg": 2099,
+        "flakesKg": 2593,
         "purgingKg": 0,
-        "lossKg": 140,
-        "totalKg": 14893
+        "lossKg": 310,
+        "totalKg": 31322
       },
       "shifts": {
         "day": {
@@ -1471,7 +1471,23 @@
             "maintenance": 0
           }
         },
-        "night": null
+        "night": {
+          "goodKg": 13733,
+          "rejectKg": 1251,
+          "badProductKg": 0,
+          "flakesKg": 1275,
+          "purgingKg": 0,
+          "lossKg": 170,
+          "totalKg": 16429,
+          "goodRolls": 37,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
       },
       "downtimeUnverified": false,
       "needsReview": false
