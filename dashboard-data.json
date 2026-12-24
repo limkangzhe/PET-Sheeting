@@ -1,7 +1,7 @@
 {
   "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-24T00:46:26.272Z",
-  "selectedDate": "2026-12-23",
+  "syncedAt": "2026-12-24T12:07:10.564Z",
+  "selectedDate": "2026-12-24",
   "dailyRecords": [
     {
       "date": "2026-12-01",
@@ -1497,19 +1497,19 @@
       "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
-      "lineSpeed": null,
+      "lineSpeed": 1450,
       "speedSet": 1500,
-      "goodRate": 4.8,
+      "goodRate": 79.42713636055115,
       "goodTarget": 88,
-      "scrapRate": 95.2,
+      "scrapRate": 20.572863639448855,
       "scrapLimit": 3,
-      "progress": 0.0071428571428571435,
+      "progress": 41.792857142857144,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "",
+      "spec": "RS8001 666.8MM*0.254",
       "thickness": "",
       "width": "",
       "orderNo": "Type（规格）",
@@ -1517,44 +1517,41 @@
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
-        "changeover": 0,
+        "changeover": 60,
         "production": 0,
         "equipment": 0,
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 2,
-        "rejectKg": 16,
-        "flakesKg": 6,
-        "purgingKg": 8,
-        "lossKg": 10,
-        "totalKg": 42
+        "goodKg": 11702,
+        "rejectKg": 1436,
+        "flakesKg": 786,
+        "purgingKg": 669,
+        "lossKg": 140,
+        "totalKg": 14733
       },
       "shifts": {
         "day": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 11702,
+          "rejectKg": 1436,
+          "badProductKg": 0,
+          "flakesKg": 786,
+          "purgingKg": 669,
+          "lossKg": 140,
+          "totalKg": 14733,
+          "goodRolls": 33,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 60,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
         },
-        "night": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
-        }
+        "night": null
       },
-      "downtimeUnverified": true
+      "downtimeUnverified": false,
+      "needsReview": false
     },
     {
       "date": "2026-12-25",
