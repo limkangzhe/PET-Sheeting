@@ -1,7 +1,7 @@
 {
   "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-31T00:01:11.052Z",
-  "selectedDate": "2026-12-30",
+  "syncedAt": "2026-12-31T12:04:43.311Z",
+  "selectedDate": "2026-12-31",
   "dailyRecords": [
     {
       "date": "2026-12-01",
@@ -514,9 +514,9 @@
       "targetOutput": 28,
       "lineSpeed": 1600,
       "speedSet": 1500,
-      "goodRate": 91.4,
+      "goodRate": 91.50255853620716,
       "goodTarget": 88,
-      "scrapRate": 8.6,
+      "scrapRate": 8.497441463792835,
       "scrapLimit": 3,
       "progress": 100,
       "dayTarget": 14,
@@ -538,12 +538,12 @@
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 29127,
+        "goodKg": 29505,
         "rejectKg": 825,
         "flakesKg": 1615,
         "purgingKg": 0,
         "lossKg": 300,
-        "totalKg": 31867
+        "totalKg": 32245
       },
       "shifts": {
         "day": {
@@ -553,22 +553,35 @@
           "flakesKg": 895,
           "purgingKg": 0,
           "lossKg": 130,
+          "totalKg": 14026,
           "goodRolls": 25,
           "badRolls": 0,
-          "totalKg": 14026
+          "downtime": {
+            "changeover": 30,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
         },
         "night": {
-          "goodKg": 16379,
+          "goodKg": 16757,
           "rejectKg": 572,
           "badProductKg": 0,
           "flakesKg": 720,
           "purgingKg": 0,
           "lossKg": 170,
+          "totalKg": 18219,
           "goodRolls": 33,
           "badRolls": 0,
-          "totalKg": 17841
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
         }
-      }
+      },
+      "needsReview": false
     },
     {
       "date": "2026-12-10",
@@ -2036,19 +2049,19 @@
       "dayRollsKg": [],
       "nightRollsKg": [],
       "targetOutput": 28,
-      "lineSpeed": null,
+      "lineSpeed": 1616,
       "speedSet": 1500,
-      "goodRate": 4.8,
+      "goodRate": 93.30565646081993,
       "goodTarget": 88,
-      "scrapRate": 95.2,
+      "scrapRate": 6.694343539180073,
       "scrapLimit": 3,
-      "progress": 0.0071428571428571435,
+      "progress": 64.21428571428571,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "",
+      "spec": "RS8001 565.1MM*0.318MM/RS8001 768.3MM*0.318MM",
       "thickness": "",
       "width": "",
       "orderNo": "Type（规格）",
@@ -2062,38 +2075,35 @@
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 2,
-        "rejectKg": 16,
-        "flakesKg": 6,
-        "purgingKg": 8,
-        "lossKg": 10,
-        "totalKg": 42
+        "goodKg": 17980,
+        "rejectKg": 0,
+        "flakesKg": 750,
+        "purgingKg": 380,
+        "lossKg": 160,
+        "totalKg": 19270
       },
       "shifts": {
         "day": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
+          "goodKg": 17980,
+          "rejectKg": 0,
+          "badProductKg": 0,
+          "flakesKg": 750,
+          "purgingKg": 380,
+          "lossKg": 160,
+          "totalKg": 19270,
+          "goodRolls": 52,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 0,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
         },
-        "night": {
-          "goodKg": 1,
-          "rejectKg": 2,
-          "badProductKg": 6,
-          "flakesKg": 3,
-          "purgingKg": 4,
-          "lossKg": 5,
-          "totalKg": 21,
-          "goodRolls": 0,
-          "badRolls": 0
-        }
+        "night": null
       },
-      "downtimeUnverified": true
+      "downtimeUnverified": false,
+      "needsReview": false
     }
   ],
   "qualityByDate": {
