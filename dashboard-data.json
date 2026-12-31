@@ -1,6 +1,6 @@
 {
   "source": "飞书日报 / Feishu",
-  "syncedAt": "2026-12-30T12:03:40.905Z",
+  "syncedAt": "2026-12-31T00:01:11.052Z",
   "selectedDate": "2026-12-30",
   "dailyRecords": [
     {
@@ -1961,17 +1961,17 @@
       "targetOutput": 28,
       "lineSpeed": 1500,
       "speedSet": 1500,
-      "goodRate": 94.4267053701016,
+      "goodRate": 91.69568872342981,
       "goodTarget": 88,
-      "scrapRate": 5.573294629898403,
+      "scrapRate": 8.304311276570193,
       "scrapLimit": 3,
-      "progress": 58.089285714285715,
+      "progress": 100,
       "dayTarget": 14,
       "nightTarget": 14,
       "lineName": "PET-A01 主线 / PET-A01 Main Line",
       "runState": "",
       "batchStatus": "",
-      "spec": "RS5001 628.6MM*0.305MM",
+      "spec": "RS5001 628.6MM*0.305MM/RS8001 565.1MM*0.318MM/RS8001 768.3MM*0.318MM",
       "thickness": "",
       "width": "",
       "orderNo": "Type（规格）",
@@ -1979,18 +1979,18 @@
       "material": "15%新料 / 85%回料",
       "traction": "",
       "downtime": {
-        "changeover": 0,
+        "changeover": 60,
         "production": 0,
         "equipment": 0,
         "maintenance": 0
       },
       "productionBreakdown": {
-        "goodKg": 16265,
-        "rejectKg": 0,
-        "flakesKg": 800,
+        "goodKg": 30542,
+        "rejectKg": 273,
+        "flakesKg": 2173,
         "purgingKg": 0,
-        "lossKg": 160,
-        "totalKg": 17225
+        "lossKg": 320,
+        "totalKg": 33308
       },
       "shifts": {
         "day": {
@@ -2010,7 +2010,23 @@
             "maintenance": 0
           }
         },
-        "night": null
+        "night": {
+          "goodKg": 14277,
+          "rejectKg": 273,
+          "badProductKg": 0,
+          "flakesKg": 1373,
+          "purgingKg": 0,
+          "lossKg": 160,
+          "totalKg": 16083,
+          "goodRolls": 41,
+          "badRolls": 0,
+          "downtime": {
+            "changeover": 60,
+            "production": 0,
+            "equipment": 0,
+            "maintenance": 0
+          }
+        }
       },
       "downtimeUnverified": false,
       "needsReview": false
